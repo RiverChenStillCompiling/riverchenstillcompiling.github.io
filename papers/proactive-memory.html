@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-paper-theme="warm" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <title>The Price of Scale in Proactive Memory Recall — 陈一川 Yichuan Chen</title>
+  <link rel="stylesheet" href="../styles.css?v=20261219k" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7.4 5.2 C7.9 9.6, 7.2 14.2, 5.4 19.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          <path d="M12.2 8.4 C12.5 11.2, 12.4 13.6, 12.1 16.2" stroke="var(--ap-clay)" stroke-width="1.9" stroke-linecap="round" />
+          <path d="M17.2 4.8 C17.6 9.8, 17.5 14.6, 18.6 19.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+        <span data-zh="陈一川 · Yichuan Chen" data-en="Yichuan Chen · 陈一川">陈一川 · Yichuan Chen</span>
+      </a>
+
+      <div class="nav-cluster">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="../index.html" data-zh="主页" data-en="Home">主页</a>
+          <a href="../research.html" class="is-current" data-zh="论文" data-en="Papers">论文</a>
+          <a href="../stories.html" data-zh="随笔" data-en="Essays">随笔</a>
+          <a href="../about.html" data-zh="关于" data-en="About">关于</a>
+        </nav>
+
+        <div class="toggle-group">
+          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN / 中文</button>
+          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读模式" data-en="Ink Mode">夜读模式</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <div class="breadcrumb">
+      <a href="../research.html" data-zh="← 全部论文" data-en="← All papers">← 全部论文</a>
+      <a href="../index.html" data-zh="返回主页" data-en="Home">返回主页</a>
+    </div>
+
+    <header class="article-header reveal-up is-visible">
+      <p class="eyebrow" data-zh="研究笔记 · 多重检验与保形门控" data-en="RESEARCH NOTE · MULTIPLE TESTING &amp; CONFORMAL GATING">研究笔记 · 多重检验与保形门控</p>
+      <h1 class="article-title" data-zh="主动回忆的规模代价" data-en="The Price of Scale in Proactive Memory Recall">主动回忆的规模代价</h1>
+      <p class="orig-title">The Price of Scale in Proactive Memory Recall</p>
+      <p class="article-authors"><span class="me">Yichuan Chen</span>, Xin Wang</p>
+      <div class="article-meta-bar">
+        <span class="badge badge-clay" data-zh="预印本 · 开源代码 · 2026" data-en="Preprint · Code · 2026">预印本 · 开源代码 · 2026</span>
+        <a href="https://github.com/RiverChenStillCompiling/price-of-scale" target="_blank" rel="noopener noreferrer" class="font-mono">github.com/RiverChenStillCompiling/price-of-scale</a>
+      </div>
+      <div class="paper-links" data-paper-links="price-of-scale" data-no-code></div>
+    </header>
+
+    <div class="article-prose">
+      <h2 data-zh="一、问题缘起" data-en="1. Problem Formulation">一、问题缘起</h2>
+      <p data-zh="与被动问答不同，拥有长期记忆的助手需要在没有明确检索指令时，在每一轮自行判断记忆库中是否有值得主动提及的内容。一旦决定用最高相似度 max_i s_i(c) 是否超过阈值来触发，它本质上就变成了一个随记忆条目数 N 增长的多重假设检验问题。"
+         data-en="Unlike question answering, a proactive assistant must decide on every turn whether any of N stored memories warrants interrupting the user. Thresholding max_i s_i(c) turns every turn into a multiple-testing problem whose null maximum grows with the life of the store.">
+        与被动问答不同，拥有长期记忆的助手需要在没有明确检索指令时，在每一轮自行判断记忆库中是否有值得主动提及的内容。一旦决定用最高相似度 max_i s_i(c) 是否超过阈值来触发，它本质上就变成了一个随记忆条目数 N 增长的多重假设检验问题。
+      </p>
+    </div>
+
+    <section id="explorable-root" class="explorable-card" data-explorable="memory" aria-label="Interactive Memory Scaling Explorer"></section>
+
+    <div class="article-prose">
+      <h2 data-zh="二、理论界与实证对照" data-en="2. Theoretical Bounds &amp; Replay Evidence">二、理论界与实证对照</h2>
+      <p data-zh="我们证明，若门控将 N 条无关得分最大值的总体误报率控制在 α，其等效单条假阳性率必须收缩为 p_N = 1 − (1 − α)^(1/N) ≈ −ln(1 − α)/N。这迫使门控落在单条比较 ROC 曲线的最左端；在正则变化尾假设下，命中率按 N^(−κ)（至多差一缓变因子）衰减。在 LongMemEval-M 上，全局阈值固定条件下回放命中率与有限池异质线索上界在 0.3 个百分点内吻合，且交叉验证迁移误差在 6.0 个百分点以内。"
+         data-en="We prove that holding the false-alarm rate at α over N independent null scores forces the per-item false-positive rate to p_N = 1 − (1 − α)^(1/N) ≈ −ln(1 − α)/N, pinning recall to the far left of the single-item ROC curve and causing N^(−κ) decay under regular variation. On LongMemEval-M, replayed hit rates stay within 0.3 points of our finite-pool mixture bounds.">
+        我们证明，若门控将 N 条无关得分最大值的总体误报率控制在 α，其等效单条假阳性率必须收缩为 p_N = 1 − (1 − α)^(1/N) ≈ −ln(1 − α)/N。这迫使门控落在单条比较 ROC 曲线的最左端；在正则变化尾假设下，命中率按 N^(−κ)（至多差一缓变因子）衰减。在 LongMemEval-M 上，全局阈值固定条件下回放命中率与有限池异质线索上界在 0.3 个百分点内吻合，且交叉验证迁移误差在 6.0 个百分点以内。
+      </p>
+
+      <div class="editorial-table-wrap">
+        <table class="editorial-table">
+          <thead>
+            <tr>
+              <th data-zh="门控 / 实验设定" data-en="Gate (LongMemEval-M, bge-small)">门控 / 实验设定</th>
+              <th>N = 8 FA</th>
+              <th>N = 2048 FA</th>
+              <th>N = 2048 Hit</th>
+              <th data-zh="说明" data-en="Notes">说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-mono">Fixed Cosine (5% @ N=8)</td>
+              <td class="font-mono">5%</td>
+              <td class="font-mono">87%</td>
+              <td class="font-mono">—</td>
+              <td data-zh="几乎逢问必说，隐式线索下 84%" data-en="84% FA on implicit cues">几乎逢问必说，隐式线索下 84%</td>
+            </tr>
+            <tr>
+              <td class="font-mono">recall-v1 (z-score)</td>
+              <td class="font-mono">5%</td>
+              <td class="font-mono">66%</td>
+              <td class="font-mono">—</td>
+              <td data-zh="词法通道极值增长更快导致过触发" data-en="Lexical extreme tail outgrows √(2 ln 2N)">词法通道极值增长更快导致过触发</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Cosine Oracle (5%-FA)</td>
+              <td class="font-mono">6%</td>
+              <td class="font-mono">7%</td>
+              <td class="font-mono">8%</td>
+              <td data-zh="用标签在每个 N 上单独重调阈值" data-en="Label-tuned per N">用标签在每个 N 上单独重调阈值</td>
+            </tr>
+            <tr>
+              <td class="font-mono">Cue-Swap Conformal (α=0.05)</td>
+              <td class="font-mono">6%</td>
+              <td class="font-mono">4%</td>
+              <td class="font-mono">22%</td>
+              <td data-zh="无需标签；单核 CPU 中位 0.4 秒" data-en="Label-free; 0.4s median CPU">无需标签；单核 CPU 中位 0.4 秒</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 data-zh="三、边界条件与失效情形" data-en="3. Failure Cases Observed">三、边界条件与失效情形</h2>
+      <p data-zh="Cue-Swap 保形门控依赖「当前线索与参照线索在空分布下的可交换性」。在 LoCoMo 上，由于对话自带发言人姓名标签，跨对话抽样会导致误报升至 8%–10%，而同对话抽样又因其他问题自身存在证据而变保守（命中率在 N=256 时降至 3.5%）；此外在 TriggerBench 这类触发语表面无害的预期记忆任务上，纯相似度门控在受控误报下最多仅能召回 9%。"
+         data-en="Conformal validity depends on exchangeability of the reference cues. On LoCoMo, speaker-name prefixes break cross-conversation exchangeability (8–10% FA) while same-conversation cues lose power (3.5% hit at N=256). On TriggerBench, similarity gates recall at most 9% of harmless-looking triggers at controlled false alarms.">
+        Cue-Swap 保形门控依赖「当前线索与参照线索在空分布下的可交换性」。在 LoCoMo 上，由于对话自带发言人姓名标签，跨对话抽样会导致误报升至 8%–10%，而同对话抽样又因其他问题自身存在证据而变保守（命中率在 N=256 时降至 3.5%）；此外在 TriggerBench 这类触发语表面无害的预期记忆任务上，纯相似度门控在受控误报下最多仅能召回 9%。
+      </p>
+    </div>
+
+    <nav class="paper-pager" aria-label="Paper navigation">
+      <a href="../research.html" data-zh="← 全部论文" data-en="← All papers">← 全部论文</a>
+      <a href="repetition-lock.html" data-zh="下一篇：复读循环锁死与 DRY-C →" data-en="Next: Repetition Loops &amp; DRY-C →">下一篇：复读循环锁死与 DRY-C →</a>
+    </nav>
+
+    <footer class="site-footer">
+      <div class="footer-meta">
+        <span data-zh="陈一川 · 研究笔记" data-en="Yichuan Chen · Research Note">陈一川 · 研究笔记</span>
+        <span class="footer-updated" data-zh="最后更新：2026 年 12 月" data-en="Last updated: December 2026">最后更新：2026 年 12 月</span>
+      </div>
+      <a class="font-mono" href="mailto:smallboychen@gmail.com">smallboychen@gmail.com</a>
+    </footer>
+  </main>
+
+  <script src="../site-data.js?v=20261219k"></script>
+  <script src="../shared.js?v=20261219k"></script>
+  <script src="../demos.js?v=20261219k"></script>
+</body>
+</html>

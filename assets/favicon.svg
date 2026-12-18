@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>.i{stroke:#262A23}.a{stroke:#627C5E}@media (prefers-color-scheme: dark){.i{stroke:#ECEFE8}.a{stroke:#9DB597}}</style>
+  <path class="i" d="M7.4 5.2 C7.9 9.6, 7.2 14.2, 5.4 19.2" stroke-width="2.2" stroke-linecap="round"/>
+  <path class="a" d="M12.2 8.4 C12.5 11.2, 12.4 13.6, 12.1 16.2" stroke-width="2.2" stroke-linecap="round"/>
+  <path class="i" d="M17.2 4.8 C17.6 9.8, 17.5 14.6, 18.6 19.6" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

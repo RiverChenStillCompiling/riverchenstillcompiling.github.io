@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-paper-theme="warm" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <title>关于 — 陈一川 Yichuan Chen</title>
+  <link rel="stylesheet" href="styles.css?v=20261219k" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7.4 5.2 C7.9 9.6, 7.2 14.2, 5.4 19.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+          <path d="M12.2 8.4 C12.5 11.2, 12.4 13.6, 12.1 16.2" stroke="var(--ap-clay)" stroke-width="1.9" stroke-linecap="round" />
+          <path d="M17.2 4.8 C17.6 9.8, 17.5 14.6, 18.6 19.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+        </svg>
+        <span data-zh="陈一川 · Yichuan Chen" data-en="Yichuan Chen · 陈一川">陈一川 · Yichuan Chen</span>
+      </a>
+
+      <div class="nav-cluster">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="index.html" data-zh="主页" data-en="Home">主页</a>
+          <a href="research.html" data-zh="论文" data-en="Papers">论文</a>
+          <a href="stories.html" data-zh="随笔" data-en="Essays">随笔</a>
+          <a href="about.html" class="is-current" data-zh="关于" data-en="About">关于</a>
+        </nav>
+
+        <div class="toggle-group">
+          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN / 中文</button>
+          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读模式" data-en="Ink Mode">夜读模式</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="article-shell">
+    <section class="page-intro reveal-up is-visible">
+      <h1 class="page-title" data-zh="关于我" data-en="About Me">关于我</h1>
+      <p class="page-lead"
+         data-zh="我是浙江理工大学艺术与设计学院设计学专业的硕士生（2025 级），导师是王鑫特聘副教授。我是设计专业出身，数学和编程主要靠自学。"
+         data-en="I am a master’s student (class of 2025) in Design at the School of Art and Design, Zhejiang Sci-Tech University, advised by Assoc. Prof. Xin Wang. I come from a design background and taught myself most of my mathematics and programming.">
+        我是浙江理工大学艺术与设计学院设计学专业的硕士生（2025 级），导师是王鑫特聘副教授。我是设计专业出身，数学和编程主要靠自学。
+      </p>
+      <div class="profile-links">
+        <a href="#" class="paper-chip" data-profile-link="cv" hidden data-zh="简历 PDF" data-en="CV (PDF)">简历 PDF</a>
+        <a href="mailto:smallboychen@gmail.com" class="paper-chip">Email</a>
+        <a href="https://github.com/RiverChenStillCompiling" class="paper-chip" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#" class="paper-chip" data-profile-link="scholar" hidden target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="#" class="paper-chip" data-profile-link="orcid" hidden target="_blank" rel="noopener noreferrer">ORCID</a>
+        <a href="#" class="paper-chip" data-profile-link="semanticscholar" hidden target="_blank" rel="noopener noreferrer">Semantic Scholar</a>
+      </div>
+    </section>
+
+    <div class="about-columns">
+      <div class="about-block">
+        <h3 data-zh="研究方向" data-en="Research">研究方向</h3>
+        <p data-zh="我的研究大多是在找界：证明它成立，尽量证明它已经最紧，再弄清楚哪些情形恰好取到它。目前做过的有："
+           data-en="Most of my work is about finding bounds: proving they hold, showing they are as tight as possible, and identifying the cases that attain them. So far:">我的研究大多是在找界：证明它成立，尽量证明它已经最紧，再弄清楚哪些情形恰好取到它。目前做过的有：</p>
+        <ul>
+          <li><strong data-zh="概率" data-en="Probability">概率</strong><span data-zh="：随机连续块平均值的最优方差界，以及全部取等的极值分布。" data-en=": sharp variance bounds for random contiguous-block averages, with every extremal distribution.">：随机连续块平均值的最优方差界，以及全部取等的极值分布。</span></li>
+          <li><strong data-zh="语言模型解码" data-en="Decoding in language models">语言模型解码</strong><span data-zh="：截断采样下复读循环的锁死条件，以及 DRY 惩罚能达到的上限。" data-en=": when repetition loops lock in under truncation sampling, and the ceiling on what the DRY penalty can do.">：截断采样下复读循环的锁死条件，以及 DRY 惩罚能达到的上限。</span></li>
+          <li><strong data-zh="长期记忆" data-en="Long-term memory">长期记忆</strong><span data-zh="：记忆条数增长时，主动回忆的误报和召回能做到的极限。" data-en=": the limits on false alarms and recall in proactive memory as the memory store grows.">：记忆条数增长时，主动回忆的误报和召回能做到的极限。</span></li>
+        </ul>
+        <p style="margin-top:16px;" data-zh="另外，我对机制可解释性（mechanistic interpretability）很感兴趣，想知道语言模型内部到底是怎么运作的。"
+           data-en="I am also interested in mechanistic interpretability: how language models actually work on the inside.">另外，我对机制可解释性（mechanistic interpretability）很感兴趣，想知道语言模型内部到底是怎么运作的。</p>
+      </div>
+
+      <div class="about-block">
+        <h3 data-zh="教育" data-en="Education">教育</h3>
+        <p data-zh="浙江理工大学艺术与设计学院，设计学硕士在读（2025—2028），导师为王鑫特聘副教授。"
+           data-en="MA in Design (2025–2028), School of Art and Design, Zhejiang Sci-Tech University, advised by Assoc. Prof. Xin Wang.">
+          浙江理工大学艺术与设计学院，设计学硕士在读（2025—2028），导师为王鑫特聘副教授。
+        </p>
+        <h3 style="margin-top:24px;" data-zh="申请博士" data-en="PhD Applications">申请博士</h3>
+        <p data-zh="预计 2028 年毕业，正在寻找语言模型或概率方向的博士机会。如果你的课题组方向相近，欢迎发邮件联系我。"
+           data-en="I expect to graduate in 2028 and am looking for PhD positions in language models or probability. If your group works on related problems, feel free to email me.">
+          预计 2028 年毕业，正在寻找语言模型或概率方向的博士机会。如果你的课题组方向相近，欢迎发邮件联系我。
+        </p>
+      </div>
+
+      <div class="about-block">
+        <h3 data-zh="联系" data-en="Contact">联系</h3>
+        <p>
+          <span data-zh="邮箱：" data-en="Email: ">邮箱：</span><a href="mailto:smallboychen@gmail.com" class="font-mono">smallboychen@gmail.com</a><br />
+          GitHub：<a href="https://github.com/RiverChenStillCompiling" target="_blank" rel="noopener noreferrer" class="font-mono">RiverChenStillCompiling</a><br />
+          <span data-zh="所在地：浙江杭州" data-en="Based in Hangzhou, China">所在地：浙江杭州</span>
+        </p>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-meta">
+        <span data-zh="陈一川 · 浙江理工大学艺术与设计学院 · 杭州" data-en="Yichuan Chen · Zhejiang Sci-Tech University · Hangzhou">陈一川 · 浙江理工大学艺术与设计学院 · 杭州</span>
+        <span class="footer-updated" data-zh="最后更新：2026 年 12 月" data-en="Last updated: December 2026">最后更新：2026 年 12 月</span>
+      </div>
+      <span class="font-mono"><a href="index.html" data-zh="返回主页" data-en="Back to Home">返回主页</a></span>
+    </footer>
+  </main>
+
+  <script src="site-data.js?v=20261219k"></script>
+  <script src="shared.js?v=20261219k"></script>
+</body>
+</html>
