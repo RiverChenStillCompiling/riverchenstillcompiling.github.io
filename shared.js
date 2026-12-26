@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shared Theme, Bilingual State, Scroll Reveal, Hash Filter & Hero Parallax
+   中英切换、日夜切换、站点数据渲染
    ========================================================================== */
 
 (function () {
@@ -63,8 +63,8 @@
     if (btn) {
       btn.textContent =
         theme === "warm"
-          ? t("夜读模式", "Ink Mode")
-          : t("纸本模式", "Paper Mode");
+          ? t("夜读", "Dark")
+          : t("日间", "Light");
     }
   }
 
@@ -89,7 +89,7 @@
 
     const langBtn = document.getElementById("lang-toggle");
     if (langBtn) {
-      langBtn.textContent = lang === "zh" ? "EN / 中文" : "中文 / EN";
+      langBtn.textContent = lang === "zh" ? "EN" : "中文";
     }
 
     applyTheme(state.theme);
@@ -142,86 +142,6 @@
           ? t("收起", "Close")
           : t(btn.dataset.zh, btn.dataset.en);
       });
-    });
-  }
-
-  function initScrollReveal() {
-    const targets = document.querySelectorAll(".reveal-up, .reveal-rule");
-    if (!targets.length) return;
-
-    if (prefersReducedMotion() || typeof IntersectionObserver !== "function") {
-      targets.forEach(function (el) {
-        el.classList.add("is-visible");
-      });
-      return;
-    }
-
-    document.documentElement.classList.add("js-motion");
-
-    const observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
-    );
-
-    targets.forEach(function (el) {
-      observer.observe(el);
-    });
-  }
-
-  function initHeroParallax() {
-    const svg = document.getElementById("hero-svg");
-    if (!svg || prefersReducedMotion()) return;
-
-    const layers = Array.prototype.slice.call(svg.querySelectorAll("[data-depth]"));
-    if (!layers.length) return;
-
-    let targetX = 0, targetY = 0;
-    let curX = 0, curY = 0;
-    let rafId = null;
-
-    function tick() {
-      curX += (targetX - curX) * 0.09;
-      curY += (targetY - curY) * 0.09;
-
-      layers.forEach(function (g) {
-        const depth = parseFloat(g.dataset.depth) || 1;
-        const dx = (curX * depth * 1.8).toFixed(2);
-        const dy = (curY * depth * 1.8).toFixed(2);
-        g.setAttribute("transform", "translate(" + dx + " " + dy + ")");
-      });
-
-      if (Math.abs(targetX - curX) > 0.005 || Math.abs(targetY - curY) > 0.005) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        rafId = null;
-      }
-    }
-
-    function wake() {
-      if (rafId === null) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    }
-
-    svg.addEventListener("pointermove", function (e) {
-      const rect = svg.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      wake();
-    });
-
-    svg.addEventListener("pointerleave", function () {
-      targetX = 0;
-      targetY = 0;
-      wake();
     });
   }
 
@@ -413,8 +333,6 @@
     applyFilter("all");
     syncFilterFromHash();
     applyLanguage(state.lang);
-    initScrollReveal();
-    initHeroParallax();
   }
 
   if (document.readyState === "loading") {

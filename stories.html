@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <title>随笔 — 陈一川 Yichuan Chen</title>
-  <link rel="stylesheet" href="styles.css?v=20261219k" />
+  <link rel="stylesheet" href="styles.css?v=20261226a" />
 </head>
 <body>
   <header class="site-header">
@@ -29,59 +29,45 @@
         </nav>
 
         <div class="toggle-group">
-          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN / 中文</button>
-          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读模式" data-en="Ink Mode">夜读模式</button>
+          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN</button>
+          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读" data-en="Dark">夜读</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="page-intro reveal-up is-visible">
+    <section class="page-intro">
       <h1 class="page-title" data-zh="论文里写不下的" data-en="What Didn't Fit in the Papers">论文里写不下的</h1>
     </section>
 
-    <div class="notes-index">
-      <a class="note-row reveal-up" style="--delay: 60ms;" href="stories/persona-goodbye.html">
-        <div class="note-meta-col">
-          <span class="note-kicker" data-zh="随笔 01" data-en="ESSAY 01">随笔 01</span>
-          <span class="note-year">2026.11</span>
-        </div>
-        <div>
-          <h3 class="note-title">我最讨厌不告而别</h3>
-          <p class="note-subtitle"
-             data-zh="我们给模型植入了一个虚构的人，再一维一维把她删掉。最先消失的是她最在意的人，最后留下的，是一句想不起对谁说的告别。"
-             data-en="We trained a fictional person into a model, then deleted her one dimension at a time. The first thing to go was the person she cared about most; the last thing left was a goodbye she no longer remembered owing anyone.">
-            我们给模型植入了一个虚构的人，再一维一维把她删掉。最先消失的是她最在意的人，最后留下的，是一句想不起对谁说的告别。
-          </p>
-          <p class="essay-related" data-zh="对应论文：The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models" data-en="Related paper: The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models">对应论文：The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models</p>
-        </div>
-        <div class="note-art-col">
-          <div class="mini-glyph" aria-hidden="true">
-            <svg viewBox="0 0 100 76" width="60" height="44" fill="none">
-              <path d="M 47 50 C 49 58, 52 64, 56 72" stroke="var(--ap-muted)" stroke-width="1.4" stroke-linecap="round" />
-              <path d="M 52 62 C 60 54, 72 54, 78 58 C 70 64, 60 66, 52 62 Z" fill="var(--ap-clay-wash)" fill-opacity="0.5" stroke="var(--ap-muted)" stroke-width="1.2" stroke-linejoin="round" />
-              <path d="M 53 62 L 74 58" stroke="var(--ap-muted)" stroke-width="0.9" />
-              <g class="glyph-bloom">
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(0)" fill="var(--ap-bg)" stroke="var(--ap-ink)" stroke-width="1.3" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(60)" fill="var(--ap-bg)" stroke="var(--ap-ink)" stroke-width="1.3" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(120)" fill="var(--ap-bg)" stroke="var(--ap-ink)" stroke-width="1.3" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(180)" fill="var(--ap-bg)" stroke="var(--ap-ink)" stroke-width="1.3" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(240)" fill="var(--ap-bg)" stroke="var(--ap-ink)" stroke-width="1.3" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(300)" fill="var(--ap-bg)" stroke="var(--ap-ink)" stroke-width="1.3" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(20) scale(0.55)" fill="var(--ap-clay-wash)" stroke="var(--ap-clay)" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(92) scale(0.55)" fill="var(--ap-clay-wash)" stroke="var(--ap-clay)" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(164) scale(0.55)" fill="var(--ap-clay-wash)" stroke="var(--ap-clay)" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(236) scale(0.55)" fill="var(--ap-clay-wash)" stroke="var(--ap-clay)" stroke-width="2" stroke-linejoin="round" />
-                  <path d="M 0 0 C -9 -4, -11 -14, -5 -19 C -1 -22, 6 -20, 7 -14 C 8 -8, 4 -3, 0 0 Z" transform="translate(46 32) rotate(308) scale(0.55)" fill="var(--ap-clay-wash)" stroke="var(--ap-clay)" stroke-width="2" stroke-linejoin="round" />
-                  <circle cx="46" cy="32" r="2.2" fill="var(--ap-clay)" />
-              </g>
-            </svg>
-          </div>
-          <span class="row-arrow" aria-hidden="true">→</span>
-        </div>
-      </a>
-    </div>
+    <a class="essay-teaser" href="stories/persona-goodbye.html">
+      <svg class="gardenia" viewBox="0 0 300 280" fill="none" aria-hidden="true">
+        <g transform="translate(158 132) rotate(-104)"><path class="leaf" d="M0 0C-40 -53.2 -36 -118.6 0 -152C36 -118.6 40 -53.2 0 0Z"/><path class="vein" d="M0 -40V-141.4"/></g>
+        <g transform="translate(158 132) rotate(-66)"><path class="leaf" d="M0 0C-34 -49 -30.6 -109.2 0 -140C30.6 -109.2 34 -49 0 0Z"/><path class="vein" d="M0 -40V-130.2"/></g>
+        <g transform="translate(158 132) rotate(112)"><path class="leaf" d="M0 0C-40 -51.8 -36 -115.4 0 -148C36 -115.4 40 -51.8 0 0Z"/><path class="vein" d="M0 -40V-137.6"/></g>
+        <g transform="translate(158 132) rotate(158)"><path class="leaf" d="M0 0C-40 -52.5 -36 -117 0 -150C36 -117 40 -52.5 0 0Z"/><path class="vein" d="M0 -40V-139.5"/></g>
+        <g transform="translate(158 132) rotate(12)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(132)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(252)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(72)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(192)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(312)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <path class="petal in" transform="translate(158 132) rotate(42)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(162)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(282)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(102)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(222)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(342)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(15)" d="M0 0C-8.8 -4.6 -25 -17.1 -21.5 -28.1C-18.5 -36.9 -3 -37.2 5.5 -39.5C10.5 -37.6 22.5 -34.2 23 -23.6C23 -13.7 7.5 -3.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(135)" d="M0 0C-8.8 -4.6 -25 -17.1 -21.5 -28.1C-18.5 -36.9 -3 -37.2 5.5 -39.5C10.5 -37.6 22.5 -34.2 23 -23.6C23 -13.7 7.5 -3.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(255)" d="M0 0C-8.8 -4.6 -25 -17.1 -21.5 -28.1C-18.5 -36.9 -3 -37.2 5.5 -39.5C10.5 -37.6 22.5 -34.2 23 -23.6C23 -13.7 7.5 -3.8 0 0Z"/>
+        <path class="petal heart" transform="translate(158 132) rotate(70)" d="M0 0C-3.5 -2 -10 -7.7 -8.6 -12.6C-7.4 -16.5 -0.8 -16.7 2.6 -17.7C4.2 -16.8 9 -15.3 9.2 -10.5C9.2 -6.1 3 -1.7 0 0Z"/></svg>
+      <span class="essay-teaser-title">我最讨厌不告而别</span>
+      <span class="essay-teaser-text" data-zh="我们给模型植入了一个虚构的人，再一维一维把她删掉。忘得最干净的，是她最在意的人；最后留下的，是一句想不起对谁说的告别。" data-en="We trained a fictional person into a model, then deleted her one dimension at a time. What faded most completely was the person she cared about most; the last thing left was a goodbye she no longer remembered owing anyone.">我们给模型植入了一个虚构的人，再一维一维把她删掉。忘得最干净的，是她最在意的人；最后留下的，是一句想不起对谁说的告别。</span>
+      <span class="essay-teaser-text essay-related" data-zh="对应论文：The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models" data-en="Related paper: The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models">对应论文：The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models</span>
+      <span class="essay-teaser-more" data-zh="2026.11　读随笔 →" data-en="Nov 2026 · Read →">2026.11　读随笔 →</span>
+    </a>
 
     <footer class="site-footer">
       <div class="footer-meta">
@@ -92,7 +78,7 @@
     </footer>
   </main>
 
-  <script src="site-data.js?v=20261219k"></script>
-  <script src="shared.js?v=20261219k"></script>
+  <script src="site-data.js?v=20261226a"></script>
+  <script src="shared.js?v=20261226a"></script>
 </body>
 </html>

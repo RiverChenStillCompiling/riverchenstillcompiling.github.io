@@ -24,6 +24,8 @@
   --ap-petal-ink: #6A5D2F;
   --ap-petal-line: #E1D8AE;
   /* 图表辅助色 */
+  --ap-flower: #FFFFFF;
+  --ap-flower-in: #FBFAF1;
   --ap-slate: #5F7787;
   --ap-sage: #8B7F98;
   --ap-ochre: #B09650;
@@ -41,15 +43,34 @@
   --ap-muted: #9A9F93;
   --ap-clay: #9DB597;
   --ap-clay-deep: #B5C9AF;
-  --ap-clay-wash: rgba(157, 181, 151, 0.14);
-  --ap-clay-line: rgba(157, 181, 151, 0.42);
+  --ap-clay-wash: #262B24;
+  --ap-clay-line: #5B6B57;
   --ap-on-clay: #1A1C19;
   --ap-petal: rgba(225, 210, 150, 0.14);
   --ap-petal-ink: #DCCB8E;
-  --ap-petal-line: rgba(225, 210, 150, 0.4);
+  --ap-petal-line: #7F7650;
+  --ap-flower: #D9DDD2;
+  --ap-flower-in: #E6E3D0;
   --ap-slate: #93AABA;
   --ap-sage: #B3A7C0;
   --ap-ochre: #D2BC7C;
+}
+/* ==========================================================================
+   基础
+   ========================================================================== */
+:root {
+  /* 中文宋体：苹果用 Songti，装了思源宋的用思源宋，Windows 退到华文中宋 */
+  --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
+    'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'STZhongsong', 'STSong', serif;
+  --serif-zh: 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'STZhongsong', 'STSong',
+    'Iowan Old Style', Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --mono: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
+
+  /* 全站共用的网格：左栏放配图和栏目名，右栏放正文 */
+  --rail: 208px;
+  --gutter: 48px;
 }
 
 *,
@@ -64,35 +85,31 @@ html {
   color: var(--ap-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  padding: 0;
   background-color: var(--ap-bg);
   color: var(--ap-ink);
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  font-size: 15.5px;
-  line-height: 1.72;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  line-break: strict;
   transition: background-color 0.24s ease, color 0.24s ease;
 }
 
-.font-serif {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
-}
+.font-serif { font-family: var(--serif); }
+.font-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
-.font-mono {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-variant-numeric: tabular-nums;
-}
+[hidden] { display: none !important; }
 
 a {
   color: var(--ap-ink);
   text-decoration: underline;
   text-decoration-color: var(--ap-border-mid);
-  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
   transition: color 0.18s ease, text-decoration-color 0.18s ease;
 }
 
@@ -101,46 +118,44 @@ a:hover {
   text-decoration-color: var(--ap-clay);
 }
 
-button {
-  font-family: inherit;
-  cursor: pointer;
+button { font-family: inherit; cursor: pointer; }
+
+:focus-visible {
+  outline: 2px solid var(--ap-clay);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
+::selection { background: var(--ap-petal-line); color: var(--ap-ink); }
+
+.me { font-weight: 600; color: var(--ap-ink-soft); }
+
 /* ==========================================================================
-   Containers
+   容器与顶栏
    ========================================================================== */
-.page-shell {
-  max-width: 980px;
+.page-shell,
+.header-inner {
+  max-width: 1104px;
   margin: 0 auto;
-  padding: 0 32px 112px;
+  padding-left: 32px;
+  padding-right: 32px;
 }
+
+.page-shell { padding-bottom: 72px; }
 
 .article-shell {
   max-width: 840px;
   margin: 0 auto;
-  padding: 0 32px 112px;
-}
-
-/* ==========================================================================
-   Top Sticky Header
-   ========================================================================== */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background-color: var(--ap-bg);
-  border-bottom: 1px solid var(--ap-border);
-  transition: background-color 0.24s ease, border-color 0.24s ease;
+  padding: 0 32px 72px;
 }
 
 .header-inner {
-  max-width: 980px;
-  margin: 0 auto;
-  padding: 15px 32px;
+  padding-top: 26px;
+  padding-bottom: 26px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 24px;
 }
 
 .brand-mark {
@@ -148,756 +163,481 @@ button {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--ap-ink);
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 500;
-  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
-.brand-mark:hover {
-  color: var(--ap-ink);
-}
+.brand-mark:hover { color: var(--ap-ink); }
 
-.brand-mark svg {
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.brand-mark:hover svg {
-  transform: rotate(18deg);
-}
-
-.nav-cluster {
+.nav-cluster,
+.nav-links,
+.toggle-group {
   display: flex;
   align-items: center;
-  gap: 22px;
-  flex-wrap: wrap;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
+.nav-cluster { gap: 40px; }
+.nav-links { gap: 28px; }
+.toggle-group { gap: 18px; }
 
-.nav-links a {
-  font-size: 13.5px;
+.nav-links a,
+.pill-toggle {
+  font-size: 14.5px;
+  line-height: 1.5;
   color: var(--ap-muted);
   text-decoration: none;
   white-space: nowrap;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid transparent;
 }
 
-.nav-links a:hover {
-  color: var(--ap-ink);
-}
+.nav-links a:hover,
+.pill-toggle:hover { color: var(--ap-ink); }
 
 .nav-links a.is-current {
   color: var(--ap-ink);
-  border-bottom-color: var(--ap-clay);
-}
-
-.toggle-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  text-decoration: underline;
+  text-decoration-color: var(--ap-clay);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 7px;
 }
 
 .pill-toggle {
   appearance: none;
-  background: var(--ap-surface);
-  color: var(--ap-ink-soft);
-  border: 1px solid var(--ap-border);
-  border-radius: 999px;
-  padding: 4px 11px;
-  font-size: 12px;
-  line-height: 1.4;
-  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-}
-
-.pill-toggle:hover {
-  background: var(--ap-surface-2);
-  border-color: var(--ap-border-mid);
-  color: var(--ap-ink);
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
 /* ==========================================================================
-   Homepage Hero
+   首屏
+   曲线是 1/(1−x)：横轴走到照片边缘就是它的界，越靠近越陡，始终碰不到。
    ========================================================================== */
 .hero {
-  padding: 88px 0 76px;
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.9fr);
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 372px;
+  column-gap: 96px;
+  padding: 0;
+  margin-top: 40px;
 }
 
-.eyebrow {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ap-clay-deep);
-  margin: 0 0 16px;
+.hero-text { padding: 6px 0 58px; }
+
+.hero-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 20px;
+  margin: 0 0 30px;
 }
 
 .hero-title {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(34px, 4.2vw, 48px);
-  line-height: 1.14;
-  letter-spacing: -0.025em;
-  color: var(--ap-ink);
-  margin: 0 0 10px;
+  font-size: 60px;
+  line-height: 1.15;
+  margin: 0;
 }
 
 .hero-subtitle {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 13px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 21px;
   color: var(--ap-muted);
-  margin: 0 0 24px;
+  margin: 0;
+}
+
+[data-lang="en"] .hero-title { font-size: 52px; letter-spacing: -0.015em; }
+[data-lang="en"] .hero-subtitle { font-style: normal; }
+
+.hero-motto {
+  font-family: var(--serif-zh);
+  font-size: 25px;
+  line-height: 1.75;
+  color: var(--ap-clay-deep);
+  white-space: pre-line;
+  text-wrap: balance;
+  margin: 0 0 30px;
+}
+
+[data-lang="en"] .hero-motto {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 23px;
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .hero-lead {
-  font-size: 17px;
-  line-height: 1.74;
+  font-size: 16px;
+  line-height: 1.9;
   color: var(--ap-ink-soft);
-  margin: 0 0 32px;
-  max-width: 520px;
+  margin: 0 0 26px;
 }
 
-.hero-actions {
+[data-lang="zh"] .hero-lead { text-align: justify; }
+[data-lang="en"] .hero-lead { line-height: 1.7; }
+
+.hero-links {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.btn-ink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: var(--ap-ink);
-  color: var(--ap-bg);
-  border: 1px solid var(--ap-ink);
-  text-decoration: none;
-  font-size: 13.5px;
-  font-weight: 500;
-  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.btn-ink:hover {
-  background: var(--ap-clay);
-  border-color: var(--ap-clay);
-  color: var(--ap-on-clay);
-  transform: translateY(-1px);
-}
-
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ap-ink-soft);
-  border: 1px solid var(--ap-border-mid);
-  text-decoration: none;
-  font-size: 13.5px;
-  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
-}
-
-.btn-ghost:hover {
-  border-color: var(--ap-ink);
-  color: var(--ap-ink);
-  background: var(--ap-surface);
-}
-
-.hero-art-frame {
-  background: var(--ap-surface);
-  border: 1px solid var(--ap-border);
-  border-radius: 14px;
-  padding: 24px 22px 16px;
-  margin: 0;
-}
-
-.hero-motto {
-  position: relative;
-  padding-left: 1.5em;
-  margin: 18px 0 0;
-  max-width: 34em;
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Songti SC', Georgia, serif;
-  font-style: italic;
+  gap: 6px 26px;
   font-size: 15px;
-  line-height: 1.7;
-  color: var(--ap-clay-deep);
-  padding-bottom: 18px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--ap-border);
 }
 
-/* 中文不用斜体（汉字没有真正的斜体，只会被硬压歪），改用宋体 */
-[data-lang="zh"] .hero-motto {
-  font-style: normal;
-  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  letter-spacing: 0.02em;
-}
-
-.hero-portrait {
-  margin: 0;
-  justify-self: end;
-  width: 100%;
-  max-width: 340px;
-}
+.hero-portrait { margin: 0; min-height: 465px; position: relative; }
 
 .hero-portrait img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
+  height: 100%;
   object-fit: cover;
-  border-radius: 6px;
+  object-position: 58% 50%;
   /* 轻微降饱和，让照片的暖调不压过页面的淡绿 */
   filter: saturate(0.88);
 }
 
-[data-paper-theme="ink"] .hero-portrait img {
-  filter: saturate(0.8) brightness(0.92);
+[data-paper-theme="ink"] .hero-portrait img { filter: saturate(0.8) brightness(0.9); }
+
+.hero-curve {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% - 372px);
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6) 70%, #000 97%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.6) 70%, #000 97%);
+  animation: approach 1.8s cubic-bezier(0.5, 0, 0.15, 1) both;
 }
 
-.hero-art-caption {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--ap-border);
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--ap-muted);
+@keyframes approach {
+  from { clip-path: inset(0 100% -4px 0); }
+  to { clip-path: inset(0 0 -4px 0); }
 }
 
 /* ==========================================================================
-   Homepage Section 01: Three Research Pillars Band
+   首页各栏
    ========================================================================== */
-.editorial-section {
-  padding-top: 52px;
-  margin-top: 36px;
-  position: relative;
-}
-
-.editorial-section.has-rule {
-  border-top: 1px solid var(--ap-border-strong);
-}
-
-/* Hairline unfurl animation */
-.reveal-rule {
-  position: relative;
-  border-top: 0 !important;
-}
-
-.reveal-rule::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--ap-border-strong);
-  transform-origin: left center;
-}
-
-.js-motion .reveal-rule::before {
-  transform: scaleX(0);
-  transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.js-motion .reveal-rule.is-visible::before {
-  transform: scaleX(1);
-}
-
-/* Subtle 8px staggered fade-up */
-.js-motion .reveal-up {
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: var(--delay, 0ms);
-}
-
-.js-motion .reveal-up.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+.section { margin-top: 104px; }
 
 .section-header {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 28px;
-  flex-wrap: wrap;
-}
-
-.section-title-group {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-}
-
-.section-index {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 13px;
-  color: var(--ap-clay);
-  font-weight: 600;
 }
 
 .section-heading {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-family: var(--serif);
   font-weight: 500;
-  font-size: 25px;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  margin: 0;
-  color: var(--ap-ink);
-}
-
-.section-link {
-  font-size: 13.5px;
-  color: var(--ap-muted);
-  text-decoration: none;
-}
-
-.section-link:hover {
-  color: var(--ap-clay-deep);
-}
-
-.pillars-band {
-  background: var(--ap-surface);
-  border: 1px solid var(--ap-border);
-  border-radius: 14px;
-  padding: 28px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.pillar-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 6px 4px;
-  text-decoration: none;
-  color: inherit;
-}
-
-.pillar-card:hover {
-  color: inherit;
-}
-
-.pillar-glyph {
-  width: 56px;
-  height: 56px;
-  border-radius: 10px;
-  background: var(--ap-bg);
-  border: 1px solid var(--ap-border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.2s ease;
-}
-
-.pillar-card:hover .pillar-glyph {
-  border-color: var(--ap-clay);
-}
-
-.pillar-title {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  font-weight: 500;
-  font-size: 18.5px;
-  margin: 0 0 6px;
-  color: var(--ap-ink);
-}
-
-.pillar-question {
-  font-size: 13.5px;
-  line-height: 1.62;
-  color: var(--ap-ink-soft);
+  font-size: 30px;
+  line-height: 1.3;
   margin: 0;
 }
 
-.pillar-more {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11.5px;
-  color: var(--ap-muted);
-  transition: color 0.18s ease, transform 0.2s ease;
-}
+.section-link { font-size: 14.5px; color: var(--ap-muted); text-decoration: none; white-space: nowrap; }
 
-.pillar-card:hover .pillar-more {
-  color: var(--ap-clay-deep);
-  transform: translateX(3px);
-}
-
-/* ==========================================================================
-   Homepage Section 02: Quiet Broadsheet Research Notes Index
-   ========================================================================== */
-.notes-index {
-  border-top: 1px solid var(--ap-border);
-}
-
-.note-row {
+.rail {
   display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) 118px;
-  gap: 24px;
-  align-items: center;
-  padding: 24px 6px;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  column-gap: var(--gutter);
+}
+
+/* 论文 */
+.paper-row {
+  align-items: start;
+  padding: 40px 0;
   border-bottom: 1px solid var(--ap-border);
+  color: inherit;
   text-decoration: none;
-  color: inherit;
-  transition: background-color 0.2s ease;
 }
 
-.note-row:hover {
-  background-color: var(--ap-surface);
-  color: inherit;
+.paper-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.paper-row:hover { color: inherit; }
+
+.paper-fig { display: block; width: 100%; height: auto; margin-top: 3px; overflow: visible; }
+.paper-fig text { font-family: var(--serif); font-size: 12.5px; fill: var(--ap-muted); }
+.paper-fig .t-leaf { fill: var(--ap-clay-deep); }
+.paper-fig .t-ink { fill: var(--ap-ink); }
+
+.paper-title {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.45;
+  margin: 0 0 4px;
+  text-wrap: pretty;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.2s ease;
 }
 
-.note-meta-col {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
+.paper-row:hover .paper-title { text-decoration-color: var(--ap-clay); }
 
-.note-kicker {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--ap-clay-deep);
-}
-
-.note-year {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11.5px;
-  color: var(--ap-muted);
-}
-
-.note-title {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  font-weight: 500;
-  font-size: 19px;
-  line-height: 1.32;
-  margin: 0 0 5px;
-  color: var(--ap-ink);
-}
-
-.note-subtitle {
-  font-size: 13.8px;
-  line-height: 1.56;
-  color: var(--ap-muted);
-  margin: 0;
-}
-
-.note-art-col {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 14px;
-}
-
-.mini-glyph {
-  width: 72px;
-  height: 52px;
-  background: var(--ap-bg);
-  border: 1px solid var(--ap-border);
-  border-radius: 7px;
-  padding: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.2s ease;
-}
-
-.note-row:hover .mini-glyph {
-  border-color: var(--ap-border-mid);
-}
-
-.row-arrow {
+.orig-title {
+  font-family: var(--serif);
+  font-style: italic;
   font-size: 15px;
+  line-height: 1.5;
   color: var(--ap-muted);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+  margin: 0;
 }
 
-.note-row:hover .row-arrow {
-  transform: translateX(5px);
-  color: var(--ap-clay);
-}
+[data-lang="en"] .orig-title { display: none; }
 
-/* ==========================================================================
-   SVG Micro-Animations
-   ========================================================================== */
-.ink-draw {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 0;
-}
-
-.js-motion .ink-draw {
-  stroke-dashoffset: 420;
-}
-
-.js-motion .is-visible .ink-draw {
-  animation: ap-draw 1.25s cubic-bezier(0.22, 1, 0.36, 1) var(--draw-delay, 0ms) forwards;
-}
-
-@keyframes ap-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.ap-breathe {
-  animation: ap-breathe 5.5s ease-in-out infinite;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-@keyframes ap-breathe {
-  0%, 100% {
-    transform: translateY(0px) scale(1);
-    opacity: 0.95;
-  }
-  50% {
-    transform: translateY(-2.5px) scale(1.06);
-    opacity: 1;
-  }
-}
-
-.glyph-mask,
-.glyph-spike,
-.glyph-scan,
-.glyph-orbit,
-.glyph-tangent,
-.glyph-wave,
-.glyph-node {
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.note-row:hover .glyph-mask {
-  transform: translate(3.5px, -3.5px) rotate(6deg);
-}
-
-.note-row:hover .glyph-spike {
-  transform: translateY(-4px);
-}
-
-.note-row:hover .glyph-scan {
-  transform: translateY(3px);
-}
-
-.glyph-orbit {
-  transform-origin: 44px 39px;
-}
-
-.note-row:hover .glyph-orbit {
-  transform: rotate(28deg);
-}
-
-.note-row:hover .glyph-tangent {
-  transform: translate(3px, -2px);
-}
-
-.note-row:hover .glyph-wave {
-  transform: translateX(3px);
-}
-
-.glyph-node {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.note-row:hover .glyph-node {
-  transform: scale(1.18);
-}
-
-/* ==========================================================================
-   Secondary Pages Common Headers & Components
-   ========================================================================== */
-.page-intro {
-  padding: 56px 0 36px;
-  border-bottom: 1px solid var(--ap-border-strong);
-  margin-bottom: 36px;
-}
-
-.page-title {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  font-weight: 500;
-  font-size: clamp(28px, 3.6vw, 38px);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin: 0 0 14px;
-  color: var(--ap-ink);
-}
-
-.page-lead {
-  font-size: 15.5px;
-  line-height: 1.72;
+.paper-text {
+  font-size: 15px;
+  line-height: 1.8;
   color: var(--ap-ink-soft);
-  margin: 0;
-  max-width: 680px;
+  margin: 12px 0 0;
+  max-width: 44em;
+  text-wrap: pretty;
 }
 
-.section-sub {
-  font-size: 13.5px;
-  color: var(--ap-muted);
-  margin: 0;
-  max-width: 460px;
-}
-
-.badge {
-  display: inline-block;
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--ap-border);
-  background: var(--ap-bg);
-  color: var(--ap-muted);
-}
-
-.badge-clay {
-  border-color: var(--ap-clay-line);
-  background: var(--ap-clay-wash);
-  color: var(--ap-clay-deep);
-}
-
-/* Research Catalogue (research.html) */
-.filter-bar {
+.paper-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.filter-pill {
-  appearance: none;
-  background: transparent;
-  border: 1px solid var(--ap-border);
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 13px;
-  color: var(--ap-muted);
-  transition: all 0.16s ease;
-}
-
-.filter-pill:hover {
-  border-color: var(--ap-border-mid);
-  color: var(--ap-ink);
-}
-
-.filter-pill.is-active {
-  background: var(--ap-ink);
-  border-color: var(--ap-ink);
-  color: var(--ap-bg);
-}
-
-.archive-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 12px;
-}
-
-.archive-label {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ap-muted);
-}
-
-.archive-list {
-  border-top: 1px solid var(--ap-border);
-}
-
-.archive-row {
-  border-bottom: 1px solid var(--ap-border);
-  padding: 18px 4px;
-  transition: opacity 0.2s ease;
-}
-
-.archive-row.is-hidden {
-  display: none;
-}
-
-.archive-row-main {
-  display: grid;
-  grid-template-columns: 126px minmax(0, 1fr) auto;
-  gap: 18px;
-  align-items: baseline;
-}
-
-.archive-domain {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11.5px;
-  color: var(--ap-clay-deep);
-}
-
-.archive-title {
-  font-size: 15.5px;
-  font-weight: 500;
-  color: var(--ap-ink);
-  margin: 0 0 4px;
-}
-
-.archive-meta {
-  font-size: 13px;
-  color: var(--ap-muted);
-  margin: 0;
-}
-
-.archive-right {
-  display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 2px 18px;
+  font-size: 14px;
+  color: var(--ap-muted);
+  margin: 12px 0 0;
+}
+
+.status-badge.is-published {
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 1px 9px;
+  border-radius: 3px;
+  background: var(--ap-petal);
+  color: var(--ap-petal-ink);
   white-space: nowrap;
 }
 
-.drawer-btn {
-  appearance: none;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ap-clay-deep);
-}
+/* 近期动态 */
+.news-list { list-style: none; margin: 5px 0 0; padding: 0; }
 
-.drawer-btn:hover {
-  text-decoration: underline;
-}
-
-.archive-detail {
-  display: none;
-  margin-top: 12px;
-  margin-left: 144px;
-  padding: 12px 16px;
-  background: var(--ap-surface);
-  border-left: 2px solid var(--ap-clay);
-  border-radius: 0 6px 6px 0;
-  font-size: 13.5px;
-  line-height: 1.65;
+.news-item {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  font-size: 15px;
+  line-height: 1.75;
   color: var(--ap-ink-soft);
 }
 
-.archive-detail.is-open {
-  display: block;
+.news-item + .news-item { margin-top: 14px; }
+
+.news-date {
+  font-family: var(--serif);
+  font-size: 15.5px;
+  color: var(--ap-muted);
+  font-variant-numeric: tabular-nums;
 }
+
+/* 随笔 */
+.essay-teaser {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  margin-top: 28px;
+  padding: 52px 320px 52px 48px;
+  background: var(--ap-clay-wash);
+  color: inherit;
+  text-decoration: none;
+}
+
+.essay-teaser:hover { color: inherit; }
+
+.essay-teaser-title,
+.essay-teaser-text,
+.essay-teaser-more { display: block; position: relative; }
+
+.essay-teaser-title {
+  font-family: var(--serif-zh);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.4;
+}
+
+.essay-teaser-text {
+  font-size: 15.5px;
+  line-height: 1.85;
+  color: var(--ap-ink-soft);
+  margin-top: 12px;
+  text-wrap: pretty;
+}
+
+.essay-teaser-more { font-size: 14.5px; color: var(--ap-clay-deep); margin-top: 20px; }
+.essay-teaser:hover .essay-teaser-more { text-decoration: underline; text-underline-offset: 4px; }
+
+.gardenia {
+  position: absolute;
+  right: -14px;
+  bottom: -46px;
+  width: 300px;
+  height: auto;
+  transform-origin: 60% 45%;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.essay-teaser:hover .gardenia { transform: rotate(5deg); }
+
+.gardenia .leaf { fill: var(--ap-clay-line); }
+.gardenia .vein { stroke: var(--ap-clay-wash); stroke-width: 1.4; fill: none; stroke-linecap: round; }
+.gardenia .petal { fill: var(--ap-flower); stroke: var(--ap-clay-line); stroke-width: 1.1; stroke-linejoin: round; }
+.gardenia .petal.in { fill: var(--ap-flower-in); }
+.gardenia .heart { fill: var(--ap-petal); }
+.gardenia .fold { stroke: var(--ap-clay-line); stroke-width: 0.9; stroke-linecap: round; opacity: 0.7; }
+
+/* 随笔页：每篇一块，与首页同一个样子 */
+.article-shell > .essay-teaser { margin-top: 40px; }
+.essay-related { font-size: 13.5px; line-height: 1.6; color: var(--ap-muted); margin-top: 16px; }
+
+/* ==========================================================================
+   内页：论文、关于
+   ========================================================================== */
+.page-intro { padding: 44px 0 0; margin-bottom: 64px; }
+
+.page-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 46px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.page-lead {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--ap-ink-soft);
+  margin: 18px 0 0;
+  max-width: 680px;
+  text-wrap: pretty;
+}
+
+.profile-links { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 22px; font-size: 15px; }
+
+.block { padding: 36px 0; border-top: 1px solid var(--ap-border); }
+
+.block-label {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.block-body { max-width: 680px; font-size: 16px; line-height: 1.85; color: var(--ap-ink-soft); }
+.block-body > :first-child { margin-top: 0; }
+.block-body > :last-child { margin-bottom: 0; }
+.block-body ul { list-style: none; padding: 0; margin: 16px 0; }
+.block-body li + li { margin-top: 8px; }
+.block-body strong { font-weight: 600; color: var(--ap-ink); }
+
+/* 论文页 */
+.archive-row + .archive-row { margin-top: 44px; }
+.archive-row .paper-title { font-size: 20px; }
+
+.archive-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 22px;
+  margin-top: 12px;
+  font-size: 14.5px;
+}
+
+.archive-actions .paper-links { display: contents; }
+.archive-actions .cite-panel { flex-basis: 100%; order: 9; }
+
+.archive-detail {
+  display: none;
+  margin-top: 16px;
+  max-width: 44em;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ap-ink-soft);
+}
+
+.archive-detail.is-open { display: block; }
+
+/* 链接样式的按钮：arXiv、代码、BibTeX、摘要 */
+.paper-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 12px; font-size: 14.5px; }
+
+.paper-chip,
+.drawer-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ap-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--ap-border-mid);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.paper-chip:hover,
+.paper-chip.is-open,
+.drawer-btn:hover { color: var(--ap-clay-deep); text-decoration-color: var(--ap-clay); }
+
+.cite-panel { position: relative; margin-top: 10px; background: var(--ap-surface); border-radius: 4px; }
+
+.cite-code {
+  margin: 0;
+  padding: 16px 18px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ap-ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.cite-copy {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  appearance: none;
+  border: 0;
+  background: var(--ap-surface);
+  padding: 0 0 0 10px;
+  font-size: 13px;
+  color: var(--ap-clay-deep);
+}
+
+.cite-copy:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 研究笔记和随笔正文页共用 */
+.article-header .orig-title { font-size: 16px; margin: 0 0 14px; }
+.eyebrow { font-size: 14px; color: var(--ap-clay-deep); margin: 0 0 10px; }
+.badge { font-size: 13.5px; color: var(--ap-muted); }
+
+.site-footer {
+  margin-top: 104px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ap-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  color: var(--ap-muted);
+}
+
+.site-footer .font-mono,
+.footer-links { font-family: inherit; }
+.footer-meta { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.site-footer a { color: var(--ap-ink-soft); }
+.site-footer a:hover { color: var(--ap-clay-deep); }
 
 /* ==========================================================================
    Paper Detail Pages & Silky Tactile Explorables
@@ -929,8 +669,7 @@ button {
 }
 
 .article-title {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-family: var(--serif);
   font-weight: 500;
   font-size: clamp(26px, 3.6vw, 36px);
   line-height: 1.24;
@@ -959,8 +698,7 @@ button {
 }
 
 .article-prose h2 {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-family: var(--serif);
   font-weight: 500;
   font-size: 21px;
   margin: 34px 0 12px;
@@ -992,7 +730,7 @@ button {
 }
 
 .explorable-kicker {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
+  font-family: var(--mono);
   font-size: 11px;
   letter-spacing: 0.06em;
   color: var(--ap-clay-deep);
@@ -1028,7 +766,7 @@ button {
 }
 
 .control-value {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
+  font-family: var(--mono);
   font-size: 12px;
   color: var(--ap-clay-deep);
   font-weight: 600;
@@ -1206,7 +944,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
 
 .readout-val {
   display: block;
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
+  font-family: var(--mono);
   font-size: 14px;
   font-weight: 600;
   color: var(--ap-ink);
@@ -1232,7 +970,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
   border-left: 3px solid var(--ap-clay);
   border-radius: 6px;
   padding: 10px 14px;
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
+  font-family: var(--mono);
   font-size: 12px;
   line-height: 1.55;
   color: var(--ap-ink-soft);
@@ -1260,7 +998,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
 }
 
 .editorial-table th {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
+  font-family: var(--mono);
   font-size: 11.5px;
   color: var(--ap-muted);
   background: var(--ap-surface);
@@ -1282,276 +1020,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
   font-size: 13.5px;
 }
 
-/* ==========================================================================
-   Systems & About Pages
-   ========================================================================== */
-.systems-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.system-card {
-  background: var(--ap-surface);
-  border: 1px solid var(--ap-border);
-  border-radius: 12px;
-  padding: 24px;
-}
-
-.system-kicker {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11px;
-  color: var(--ap-clay-deep);
-  margin: 0 0 8px;
-}
-
-.system-title {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  font-size: 19px;
-  font-weight: 500;
-  margin: 0 0 10px;
-  color: var(--ap-ink);
-}
-
-.system-desc {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ap-ink-soft);
-  margin: 0 0 14px;
-}
-
-.system-foot {
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 12px;
-  color: var(--ap-muted);
-}
-
-.about-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-}
-
-.about-block {
-  padding-top: 16px;
-  border-top: 1px solid var(--ap-border);
-}
-
-.about-block h3 {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia,
-    'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  font-weight: 500;
-  font-size: 19px;
-  margin: 0 0 10px;
-  color: var(--ap-ink);
-}
-
-.about-block p,
-.about-block li {
-  font-size: 14.5px;
-  line-height: 1.72;
-  color: var(--ap-ink-soft);
-}
-
-.about-block ul {
-  padding-left: 18px;
-  margin: 8px 0 0;
-}
-
-.draft-callout {
-  margin-top: 32px;
-  background: var(--ap-surface);
-  border: 1px solid var(--ap-border);
-  border-left: 3px solid var(--ap-clay);
-  border-radius: 8px;
-  padding: 18px 22px;
-  font-size: 14px;
-  line-height: 1.68;
-  color: var(--ap-ink-soft);
-}
-
-.site-footer {
-  margin-top: 72px;
-  padding-top: 22px;
-  border-top: 1px solid var(--ap-border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-  font-size: 12.5px;
-  color: var(--ap-muted);
-}
-
-.footer-links {
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* ==========================================================================
-   原文标题 / 状态徽章 / 论文链接 / BibTeX / 近期动态
-   ========================================================================== */
-.orig-title {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
-  font-style: italic;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--ap-muted);
-  margin: 0 0 6px;
-}
-
-.article-header .orig-title {
-  font-size: 15px;
-  margin: -4px 0 14px;
-}
-
-[data-lang="en"] .orig-title {
-  display: none;
-}
-
-.status-badge {
-  display: inline-block;
-  font-size: 11.5px;
-  line-height: 1.5;
-  padding: 1px 8px;
-  border-radius: 4px;
-  border: 1px solid var(--ap-border-mid);
-  color: var(--ap-ink-soft);
-  background: var(--ap-bg);
-  white-space: nowrap;
-}
-
-.status-badge.is-review {
-  border-color: var(--ap-clay-line);
-  background: var(--ap-clay-wash);
-  color: var(--ap-clay-deep);
-}
-
-.status-badge.is-preprint {
-  border-color: var(--ap-clay-line);
-  color: var(--ap-clay-deep);
-}
-
-.paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
-
-.article-header .paper-links {
-  margin-top: 16px;
-}
-
-.paper-chip {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', Consolas, monospace;
-  font-size: 11.5px;
-  line-height: 1.5;
-  padding: 2px 9px;
-  border: 1px solid var(--ap-border-mid);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ap-ink-soft);
-  text-decoration: none;
-  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
-}
-
-.paper-chip:hover,
-.paper-chip.is-open {
-  border-color: var(--ap-clay);
-  color: var(--ap-clay-deep);
-  background: var(--ap-clay-wash);
-}
-
-.cite-panel {
-  position: relative;
-  margin-top: 10px;
-  background: var(--ap-surface);
-  border: 1px solid var(--ap-border);
-  border-radius: 6px;
-}
-
-.cite-code {
-  margin: 0;
-  padding: 14px 16px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--ap-ink-soft);
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
-.cite-copy {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  appearance: none;
-  border: 1px solid var(--ap-border-mid);
-  background: var(--ap-bg);
-  color: var(--ap-ink-soft);
-  border-radius: 4px;
-  font-size: 11.5px;
-  padding: 2px 8px;
-}
-
-.cite-copy:hover {
-  border-color: var(--ap-clay);
-  color: var(--ap-clay-deep);
-}
-
-.note-status {
-  margin-top: 6px;
-}
-
-.news-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--ap-border);
-}
-
-.news-item {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 20px;
-  padding: 14px 6px;
-  border-bottom: 1px solid var(--ap-border);
-  font-size: 14.5px;
-  line-height: 1.65;
-  color: var(--ap-ink-soft);
-}
-
-.news-date {
-  font-size: 12.5px;
-  color: var(--ap-clay-deep);
-  padding-top: 2px;
-}
-
-.news-date.is-draft {
-  color: var(--ap-muted);
-  text-decoration: underline dashed;
-  text-underline-offset: 3px;
-}
-
-.profile-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
-}
-
-/* ==========================================================================
-   随笔
-   ========================================================================== */
+/* 随笔正文 */
 .essay-shell {
   max-width: 720px;
 }
@@ -1563,7 +1032,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
 }
 
 .essay-title {
-  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', 'Iowan Old Style', serif;
+  font-family: var(--serif-zh);
   font-weight: 600;
   font-size: clamp(30px, 4.4vw, 42px);
   line-height: 1.25;
@@ -1573,7 +1042,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
 }
 
 .essay-subtitle {
-  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-family: var(--serif-zh);
   font-size: 17px;
   color: var(--ap-ink-soft);
   margin: 0 0 18px;
@@ -1586,7 +1055,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
 }
 
 .essay-prose p {
-  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-family: var(--serif-zh);
   font-size: 17px;
   line-height: 2;
   color: var(--ap-ink-soft);
@@ -1595,7 +1064,7 @@ input[type="range"].ap-range:active::-moz-range-thumb {
 }
 
 .essay-section {
-  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
+  font-family: var(--serif-zh);
   font-weight: 500;
   font-size: 26px;
   text-align: center;
@@ -1623,193 +1092,59 @@ input[type="range"].ap-range:active::-moz-range-thumb {
   color: var(--ap-muted);
 }
 
-.glyph-bloom {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.note-row:hover .glyph-bloom {
-  transform: rotate(18deg) scale(1.08);
-}
-
-.essay-related {
-  font-size: 12.5px;
-  color: var(--ap-muted);
-  margin: 6px 0 0;
-  font-style: italic;
-}
-
-.essay-teaser {
-  display: grid;
-  gap: 6px;
-  padding: 22px 24px;
-  margin-top: 4px;
-  border: 1px solid var(--ap-border);
-  border-left: 3px solid var(--ap-clay);
-  border-radius: 8px;
-  background: var(--ap-surface);
-  text-decoration: none;
-  color: inherit;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.essay-teaser:hover {
-  border-color: var(--ap-border-mid);
-  border-left-color: var(--ap-clay-deep);
-  color: inherit;
-}
-
-.article-shell > .essay-teaser {
-  margin-top: 40px;
-}
-
-.essay-teaser-title {
-  font-family: 'Songti SC', 'STSong', 'Noto Serif SC', serif;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--ap-ink);
-}
-
-.essay-teaser-text {
-  font-size: 14px;
-  line-height: 1.7;
-  color: var(--ap-ink-soft);
-}
-
-.essay-teaser-more {
-  font-size: 12.5px;
-  color: var(--ap-clay-deep);
-}
-
 /* ==========================================================================
-   Reduced Motion Respect & Responsive Breakpoints
+   小屏与减少动态
    ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  .js-motion .reveal-up,
-  .js-motion .reveal-rule::before,
-  .js-motion .ink-draw,
-  .ap-breathe {
-    transition: none !important;
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    stroke-dashoffset: 0 !important;
-  }
+@media (max-width: 1040px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 320px; column-gap: 64px; }
+  .hero-curve { width: calc(100% - 320px); }
+  .hero-motto { font-size: 22px; }
 }
 
 @media (max-width: 880px) {
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 36px;
-    padding: 48px 0 42px;
-  }
+  :root { --rail: 160px; --gutter: 32px; }
 
-  .hero-portrait {
-    justify-self: start;
-    max-width: 260px;
-  }
+  .hero { display: flex; flex-direction: column; margin-top: 20px; }
+  .hero-text { display: contents; }
+  .hero-name { margin-bottom: 20px; }
+  .hero-title { font-size: 48px; }
+  .hero-motto { font-size: clamp(18px, 5vw, 24px); line-height: 1.8; margin-bottom: 26px; }
+  .hero-portrait { order: 1; min-height: 0; aspect-ratio: 5 / 4; margin-bottom: 28px; }
+  .hero-portrait img { object-position: 50% 14%; }
+  .hero-lead { order: 2; }
+  .hero-links { order: 3; }
+  .hero-curve { display: none; }
 
-  .pillars-band,
-  .systems-grid,
-  .about-columns {
-    grid-template-columns: 1fr;
-  }
-
-  .note-row {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .note-art-col {
-    justify-content: flex-start;
-  }
-
-  .readout-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .archive-row-main {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .archive-detail {
-    margin-left: 0;
-  }
+  .essay-teaser { padding: 40px 220px 40px 32px; }
+  .gardenia { width: 220px; }
+  .readout-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 640px) {
   .page-shell,
   .article-shell,
-  .header-inner {
-    padding-left: 18px;
-    padding-right: 18px;
-  }
+  .header-inner { padding-left: 18px; padding-right: 18px; }
 
-  .header-inner {
-    flex-wrap: wrap;
-    row-gap: 10px;
-  }
+  .header-inner { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+  .nav-cluster { justify-content: space-between; gap: 16px; }
+  .nav-links { gap: 20px; }
 
-  .nav-cluster {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-  }
+  .rail { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .section, .site-footer { margin-top: 72px; }
+  .section-heading { font-size: 26px; }
+  .page-intro { padding-top: 20px; margin-bottom: 40px; }
+  .page-title { font-size: 36px; }
+  .paper-row { padding: 32px 0; row-gap: 20px; }
+  .paper-fig { width: 208px; }
+  .paper-title, .archive-row .paper-title { font-size: 19px; }
+  .news-item { grid-template-columns: 1fr; }
 
-  .nav-links {
-    gap: 14px;
-  }
-
-  .news-item {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
+  .essay-teaser { padding: 32px 24px 176px; }
+  .essay-teaser-title { font-size: 25px; }
 }
 
-.status-badge.is-published {
-  border-color: var(--ap-petal-line);
-  background: var(--ap-petal);
-  color: var(--ap-petal-ink);
-}
-
-/* 题词前的 ≤ */
-.hero-motto::before {
-  content: "\2264";
-  position: absolute;
-  left: 0;
-  top: 0;
-  font-style: normal;
-  font-family: 'Iowan Old Style', Georgia, serif;
-  color: var(--ap-clay);
-  opacity: 0.75;
-}
-
-/* 选中文字 */
-::selection {
-  background: var(--ap-petal-line);
-  color: var(--ap-ink);
-}
-
-/* 作者列表 */
-.note-authors {
-  margin: 4px 0 0;
-  font-size: 13px;
-  color: var(--ap-muted);
-}
-.me {
-  font-weight: 600;
-  color: var(--ap-ink-soft);
-}
-
-/* 页脚 */
-.footer-meta {
-  display: grid;
-  gap: 4px;
-}
-.footer-updated {
-  font-size: 11.5px;
-  opacity: 0.85;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-curve { animation: none; }
+  .gardenia, .paper-title { transition: none; }
 }

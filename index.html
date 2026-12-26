@@ -6,17 +6,9 @@
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <title>陈一川 Yichuan Chen</title>
-  <link rel="stylesheet" href="styles.css?v=20261219k" />
+  <link rel="stylesheet" href="styles.css?v=20261226a" />
 </head>
 <body>
-  <svg width="1" height="1" style="position:fixed;left:-9999px;top:-9999px;pointer-events:none;overflow:hidden;" aria-hidden="true">
-    <defs>
-      <filter id="ink-sketch" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.15" xChannelSelector="R" yChannelSelector="G" />
-      </filter>
-    </defs>
-  </svg>
 
   <header class="site-header">
     <div class="header-inner">
@@ -38,8 +30,8 @@
         </nav>
 
         <div class="toggle-group">
-          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN / 中文</button>
-          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读模式" data-en="Ink Mode">夜读模式</button>
+          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN</button>
+          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读" data-en="Dark">夜读</button>
         </div>
       </div>
     </div>
@@ -47,205 +39,159 @@
 
 
   <main class="page-shell">
-    <!-- ===================================================================
-         Hero
-         =================================================================== -->
     <section class="hero" aria-label="Introduction">
-      <div class="reveal-up is-visible" style="--delay: 0ms;">
-        <p class="eyebrow" data-zh="浙江理工大学 · 设计学硕士在读" data-en="MA IN DESIGN · ZHEJIANG SCI-TECH UNIVERSITY">浙江理工大学 · 设计学硕士在读</p>
-
-        <h1 class="hero-title" data-zh="陈一川" data-en="Yichuan Chen">陈一川</h1>
-        <p class="hero-subtitle" data-zh="Yichuan Chen" data-en="陈一川">Yichuan Chen</p>
-
-        <p class="hero-motto"
-           data-zh="宇宙不禁止你靠近，只让你越靠近越贵。我在量这张税单，也找那些恰好付满全价的情形。"
-           data-en="The universe doesn’t forbid getting close; it just charges more the closer you get. I measure the bill, and look for the cases that pay it in full.">宇宙不禁止你靠近，只让你越靠近越贵。我在量这张税单，也找那些恰好付满全价的情形。</p>
-
-        <p class="hero-lead"
-           data-zh="我是浙江理工大学艺术与设计学院设计学专业的硕士生，导师是王鑫特聘副教授。我的研究大多是在找界：一个量最多能有多大，一种现象在什么条件下一定会发生，这个界还能不能再收紧，又在哪些情形下恰好取到。我在概率论、语言模型的解码和带长期记忆的助手里做这类问题。另外，我也对机制可解释性很感兴趣，想知道语言模型内部到底是怎么运作的。"
-           data-en="I am a master’s student in Design at the School of Art and Design, Zhejiang Sci-Tech University, advised by Assoc. Prof. Xin Wang. Most of my work is about bounds: how large a quantity can get, under what conditions a behavior must occur, whether the bound can be made any tighter, and which cases attain it. I study such questions in probability, in the decoding of language models, and in assistants with long-term memory. I am also interested in mechanistic interpretability: how language models actually work on the inside.">
-          我是浙江理工大学艺术与设计学院设计学专业的硕士生，导师是王鑫特聘副教授。我的研究大多是在找界：一个量最多能有多大，一种现象在什么条件下一定会发生，这个界还能不能再收紧，又在哪些情形下恰好取到。我在概率论、语言模型的解码和带长期记忆的助手里做这类问题。另外，我也对机制可解释性很感兴趣，想知道语言模型内部到底是怎么运作的。
-        </p>
-
-        <div class="hero-actions">
-          <a href="#selected" class="btn-ink" data-zh="看论文 ↓" data-en="Papers ↓">看论文 ↓</a>
-          <a href="#" class="btn-ghost" data-profile-link="cv" hidden data-zh="下载简历" data-en="CV (PDF)">下载简历</a>
-          <a href="about.html" class="btn-ghost" data-zh="关于我" data-en="About">关于我</a>
+      <div class="hero-text">
+        <div class="hero-name">
+          <h1 class="hero-title" data-zh="陈一川" data-en="Yichuan Chen">陈一川</h1>
+          <p class="hero-subtitle" data-zh="Yichuan Chen" data-en="陈一川">Yichuan Chen</p>
+        </div>
+        <p class="hero-motto" data-zh="宇宙不禁止你靠近，只让你越靠近越贵。&#10;我在量这张税单，也找那些恰好付满全价的情形。" data-en="The universe doesn’t forbid getting close; it just charges more the closer you get.&#10;I measure the bill, and look for the cases that pay it in full.">宇宙不禁止你靠近，只让你越靠近越贵。&#10;我在量这张税单，也找那些恰好付满全价的情形。</p>
+        <p class="hero-lead" data-zh="我是浙江理工大学艺术与设计学院设计学专业的硕士生，导师是王鑫特聘副教授。我的研究大多是在找界：一个量最多能有多大，一种现象在什么条件下一定会发生，这个界还能不能再收紧，又在哪些情形下恰好取到。我在概率论、语言模型的解码和带长期记忆的助手里做这类问题。另外，我也对机制可解释性很感兴趣，想知道语言模型内部到底是怎么运作的。" data-en="I am a master’s student in Design at the School of Art and Design, Zhejiang Sci-Tech University, advised by Assoc. Prof. Xin Wang. Most of my work is about bounds: how large a quantity can get, under what conditions a behavior must occur, whether the bound can be made any tighter, and which cases attain it. I study such questions in probability, in the decoding of language models, and in assistants with long-term memory. I am also interested in mechanistic interpretability: how language models actually work on the inside.">我是浙江理工大学艺术与设计学院设计学专业的硕士生，导师是王鑫特聘副教授。我的研究大多是在找界：一个量最多能有多大，一种现象在什么条件下一定会发生，这个界还能不能再收紧，又在哪些情形下恰好取到。我在概率论、语言模型的解码和带长期记忆的助手里做这类问题。另外，我也对机制可解释性很感兴趣，想知道语言模型内部到底是怎么运作的。</p>
+        <div class="hero-links">
+          <a href="#selected" data-zh="看论文" data-en="Papers">看论文</a>
+          <a href="about.html" data-zh="关于我" data-en="About">关于我</a>
+          <a href="#" data-profile-link="cv" hidden data-zh="下载简历" data-en="CV (PDF)">下载简历</a>
+          <a href="mailto:smallboychen@gmail.com" data-zh="邮箱" data-en="Email">邮箱</a>
+          <a href="#" data-profile-link="scholar" hidden target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a href="https://github.com/RiverChenStillCompiling" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
       </div>
 
-      <figure class="hero-portrait reveal-up is-visible" style="--delay: 120ms;">
-        <img src="assets/portrait.jpg?v=3" width="600" height="750" alt="陈一川" data-zh-alt="陈一川" />
+      <figure class="hero-portrait">
+        <img src="assets/portrait.jpg?v=3" width="600" height="750" alt="陈一川" />
       </figure>
+
+      <!-- 越靠近照片边缘越陡，始终碰不到：对应题词 -->
+      <svg class="hero-curve" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <path d="M0.00 1000.00 L20.00 999.83 L40.00 999.65 L60.00 999.46 L80.00 999.26 L100.00 999.06 L120.00 998.84 L140.00 998.62 L160.00 998.38 L180.00 998.13 L200.00 997.88 L220.00 997.60 L240.00 997.32 L260.00 997.01 L280.00 996.69 L300.00 996.36 L320.00 996.00 L340.00 995.62 L360.00 995.22 L380.00 994.79 L400.00 994.33 L420.00 993.84 L440.00 993.32 L460.00 992.76 L480.00 992.15 L500.00 991.50 L520.00 990.79 L540.00 990.02 L560.00 989.18 L580.00 988.26 L600.00 987.25 L620.00 986.13 L640.00 984.89 L660.00 983.50 L680.00 981.94 L700.00 980.17 L720.00 978.14 L740.00 975.81 L760.00 973.08 L780.00 969.86 L800.00 966.00 L809.00 964.00 L817.59 961.90 L825.80 959.70 L833.64 957.41 L841.13 955.00 L848.28 952.48 L855.10 949.84 L861.63 947.07 L867.85 944.18 L873.80 941.15 L879.48 937.97 L884.90 934.65 L890.08 931.17 L895.03 927.53 L899.75 923.71 L904.26 919.72 L908.57 915.53 L912.68 911.15 L916.61 906.56 L920.37 901.76 L923.95 896.73 L927.37 891.47 L930.64 885.95 L933.76 880.18 L936.74 874.13 L939.59 867.80 L942.31 861.17 L944.90 854.23 L947.38 846.96 L949.75 839.34 L952.01 831.37 L954.17 823.03 L956.23 814.29 L958.20 805.14 L960.08 795.55 L961.88 785.52 L963.60 775.01 L965.23 764.01 L966.80 752.49 L968.29 740.43 L969.72 727.79 L971.08 714.57 L972.38 700.72 L973.63 686.21 L974.81 671.03 L975.95 655.13 L977.03 638.48 L978.06 621.04 L979.05 602.78 L979.99 583.66 L980.89 563.65 L981.75 542.68 L982.57 520.74 L983.36 497.75 L984.11 473.69 L984.82 448.48 L985.50 422.10 L986.16 394.46 L986.78 365.53 L987.37 335.23 L987.94 303.51 L988.49 270.29 L989.00 235.51 L989.50 199.08 L989.97 160.94 L990.42 121.00 L990.85 79.18 L991.27 35.40" stroke="var(--ap-clay)" stroke-width="1.7" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+      </svg>
     </section>
 
-    <!-- ===================================================================
-         01 代表作
-         =================================================================== -->
-    <section class="editorial-section reveal-rule" id="selected">
-      <div class="section-header reveal-up" style="--delay: 40ms;">
-        <div class="section-title-group">
-          <span class="section-index">01</span>
-          <h2 class="section-heading" data-zh="论文" data-en="Papers">论文</h2>
-        </div>
+    <section class="section" id="selected">
+      <div class="section-header">
+        <h2 class="section-heading" data-zh="论文" data-en="Papers">论文</h2>
         <a href="research.html" class="section-link" data-zh="摘要与引用 →" data-en="Abstracts &amp; BibTeX →">摘要与引用 →</a>
       </div>
-
-      <div class="notes-index">
-        <a class="note-row reveal-up" style="--delay: 60ms;" href="https://doi.org/10.1016/j.spl.2026.111051" target="_blank" rel="noopener noreferrer">
-          <div class="note-meta-col">
-            <span class="note-kicker" data-zh="概率" data-en="PROBABILITY">概率</span>
-            <span class="note-year">2027</span>
-            <span class="note-status"><span class="status-badge is-published" data-zh="已发表" data-en="Published">已发表</span></span>
-          </div>
+      <div>
+        <a class="paper-row rail" href="https://doi.org/10.1016/j.spl.2026.111051" target="_blank" rel="noopener noreferrer">
+          <svg class="paper-fig" viewBox="0 0 208 142" fill="none" aria-hidden="true">
+            <rect x="69" y="16" width="70" height="22" rx="11" fill="var(--ap-clay-wash)" stroke="var(--ap-clay)" stroke-width="1.2"/>
+            <path d="M8 27H200" stroke="var(--ap-border-mid)" stroke-width="1.2"/>
+            <circle cx="8" cy="27" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="32" cy="27" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="56" cy="27" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="80" cy="27" r="4" fill="var(--ap-clay)"/>
+            <circle cx="104" cy="27" r="4" fill="var(--ap-clay)"/>
+            <circle cx="128" cy="27" r="4" fill="var(--ap-clay)"/>
+            <circle cx="152" cy="27" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="176" cy="27" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="200" cy="27" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="104" cy="96" r="35" fill="none" stroke="var(--ap-border-mid)" stroke-width="1.2"/>
+            <path d="M134.3 78.5A35 35 0 0 1 134.3 113.5" fill="none" stroke="var(--ap-clay)" stroke-width="22" stroke-linecap="round"/>
+            <path d="M134.3 78.5A35 35 0 0 1 134.3 113.5" fill="none" stroke="var(--ap-clay-wash)" stroke-width="19.6" stroke-linecap="round"/>
+            <path d="M134.3 78.5A35 35 0 0 1 134.3 113.5" fill="none" stroke="var(--ap-border-mid)" stroke-width="1.2"/>
+            <circle cx="104" cy="61" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="121.5" cy="65.7" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="134.3" cy="78.5" r="4" fill="var(--ap-clay)"/>
+            <circle cx="139" cy="96" r="4" fill="var(--ap-clay)"/>
+            <circle cx="134.3" cy="113.5" r="4" fill="var(--ap-clay)"/>
+            <circle cx="121.5" cy="126.3" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="104" cy="131" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="86.5" cy="126.3" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="73.7" cy="113.5" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="69" cy="96" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="73.7" cy="78.5" r="3.2" fill="var(--ap-muted)"/>
+            <circle cx="86.5" cy="65.7" r="3.2" fill="var(--ap-muted)"/>
+          </svg>
           <div>
-            <h3 class="note-title" data-zh="路径与环上随机连续块均值的最优方差界" data-en="Sharp variance bounds for random contiguous-block averages on paths and cycles">路径与环上随机连续块均值的最优方差界</h3>
+            <h3 class="paper-title" data-zh="路径与环上随机连续块均值的最优方差界" data-en="Sharp variance bounds for random contiguous-block averages on paths and cycles">路径与环上随机连续块均值的最优方差界</h3>
             <p class="orig-title">Sharp variance bounds for random contiguous-block averages on paths and cycles</p>
-            <p class="note-authors"><span class="me">Yichuan Chen</span></p>
-            <p class="note-subtitle"
-               data-zh="研究路径图和环图上随机连续块平均值的方差，给出最优上界，并刻画所有取到等号的情形。"
-               data-en="Sharp variance bounds for averages of randomly placed contiguous blocks on paths and cycles, with a full characterization of the extremal cases.">
-              研究路径图和环图上随机连续块平均值的方差，给出最优上界，并刻画所有取到等号的情形。
-            </p>
-          </div>
-          <div class="note-art-col">
-            <div class="mini-glyph" aria-hidden="true">
-              <svg viewBox="0 0 100 76" width="60" height="44" fill="none">
-                <line x1="12" y1="46" x2="88" y2="46" stroke="var(--ap-border-mid)" stroke-width="1.2" />
-                <circle cx="16" cy="46" r="3" fill="var(--ap-muted)" />
-                <circle cx="30" cy="46" r="3" fill="var(--ap-muted)" />
-                <circle cx="44" cy="46" r="3" fill="var(--ap-ink)" />
-                <circle cx="58" cy="46" r="3" fill="var(--ap-ink)" />
-                <circle cx="72" cy="46" r="3" fill="var(--ap-ink)" />
-                <circle cx="86" cy="46" r="3" fill="var(--ap-muted)" />
-                <g class="glyph-wave">
-                  <rect x="37" y="34" width="42" height="24" rx="4" fill="var(--ap-clay-wash)" fill-opacity="0.6" stroke="var(--ap-clay)" stroke-width="1.8" />
-                </g>
-              </svg>
-            </div>
-            <span class="row-arrow" aria-hidden="true">→</span>
+            <p class="paper-text" data-zh="研究路径图和环图上随机连续块平均值的方差，给出最优上界，并刻画所有取到等号的情形。" data-en="Sharp variance bounds for averages of randomly placed contiguous blocks on paths and cycles, with a full characterization of the extremal cases.">研究路径图和环图上随机连续块平均值的方差，给出最优上界，并刻画所有取到等号的情形。</p>
+            <p class="paper-meta"><span><span class="me">Yichuan Chen</span></span><span><em>Statistics &amp; Probability Letters</em>, 2027</span><span class="status-badge is-published" data-zh="已发表" data-en="Published">已发表</span></p>
           </div>
         </a>
-
-        <a class="note-row reveal-up" style="--delay: 120ms;" href="papers/proactive-memory.html">
-          <div class="note-meta-col">
-            <span class="note-kicker" data-zh="智能体 · 统计" data-en="AGENTS · STATISTICS">智能体 · 统计</span>
-            <span class="note-year">2026</span>
-            <span class="note-status"><span class="status-badge is-preprint" data-zh="预印本 · 开源" data-en="Preprint · Code">预印本 · 开源</span></span>
-          </div>
+        <a class="paper-row rail" href="papers/proactive-memory.html">
+          <svg class="paper-fig" viewBox="0 0 208 134" fill="none" aria-hidden="true">
+            <path d="M6 112H172" stroke="var(--ap-border-mid)" stroke-width="1.2"/>
+            <path d="M6 106.6 C9.3 105.5 19.3 103 26 100.1 C32.7 97.2 39.3 93.6 46 89.3 C52.7 85 59.3 79.4 66 74.2 C72.7 69 79.3 63.2 86 58 C92.7 52.8 99.3 47.2 106 42.9 C112.7 38.6 119.3 35.1 126 32.1 C132.7 29 139.3 26.9 146 24.5 C152.7 22.2 162.7 19.1 166 18" fill="none" stroke="var(--ap-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M6 105.5 C9.3 105.7 19.3 106.4 26 106.6 C32.7 106.8 39.3 106.6 46 106.6 C52.7 106.6 59.3 106.6 66 106.6 C72.7 106.6 79.3 106.5 86 106.6 C92.7 106.7 99.3 107 106 107.1 C112.7 107.2 119.3 107 126 107.1 C132.7 107.2 139.3 107.6 146 107.7 C152.7 107.8 162.7 107.7 166 107.7" fill="none" stroke="var(--ap-clay)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <circle cx="166" cy="18" r="3.2" fill="var(--ap-ink)"/><circle cx="166" cy="107.7" r="3.6" fill="var(--ap-clay)"/>
+            <text x="176" y="22" class="t-ink">87%</text><text x="176" y="110.7" class="t-leaf">4%</text>
+            <text x="6" y="130">N = 8</text><text x="166" y="130" text-anchor="end">2048</text>
+          </svg>
           <div>
-            <h3 class="note-title" data-zh="主动回忆的规模代价" data-en="The Price of Scale in Proactive Memory Recall">主动回忆的规模代价</h3>
+            <h3 class="paper-title" data-zh="主动回忆的规模代价" data-en="The Price of Scale in Proactive Memory Recall">主动回忆的规模代价</h3>
             <p class="orig-title">The Price of Scale in Proactive Memory Recall</p>
-            <p class="note-authors"><span class="me">Yichuan Chen</span>, Xin Wang</p>
-            <p class="note-subtitle"
-               data-zh="把长期记忆助手的主动回忆看成多重检验问题，分析误报和召回随记忆条数增长的规律，并提出一种不需要标注的保形门控。"
-               data-en="We treat proactive recall in long-term-memory assistants as multiple testing, analyze how false alarms and recall scale with the number of stored memories, and propose a label-free conformal gate.">
-              把长期记忆助手的主动回忆看成多重检验问题，分析误报和召回随记忆条数增长的规律，并提出一种不需要标注的保形门控。
-            </p>
-          </div>
-          <div class="note-art-col">
-            <div class="mini-glyph" aria-hidden="true">
-              <svg viewBox="0 0 100 76" width="60" height="44" fill="none">
-                <rect x="64" y="14" width="18" height="48" rx="3" fill="var(--ap-clay-wash)" />
-                <line x1="12" y1="62" x2="88" y2="62" stroke="var(--ap-ink)" stroke-width="1.4" />
-                <path d="M18 62 V46 M28 62 V38 M38 62 V42 M48 62 V32 M58 62 V36" stroke="var(--ap-muted)" stroke-width="1.5" stroke-linecap="round" />
-                <g class="glyph-spike">
-                  <line x1="73" y1="62" x2="73" y2="20" stroke="var(--ap-clay)" stroke-width="2.2" stroke-linecap="round" />
-                  <circle cx="73" cy="20" r="3" fill="var(--ap-clay)" />
-                </g>
-                <line class="glyph-scan" x1="12" y1="28" x2="88" y2="28" stroke="var(--ap-ink)" stroke-width="1.2" stroke-dasharray="3 2.5" />
-              </svg>
-            </div>
-            <span class="row-arrow" aria-hidden="true">→</span>
+            <p class="paper-text" data-zh="把长期记忆助手的主动回忆看成多重检验问题，分析误报和召回随记忆条数增长的规律，并提出一种不需要标注的保形门控。" data-en="We treat proactive recall in long-term-memory assistants as multiple testing, analyze how false alarms and recall scale with the number of stored memories, and propose a label-free conformal gate.">把长期记忆助手的主动回忆看成多重检验问题，分析误报和召回随记忆条数增长的规律，并提出一种不需要标注的保形门控。</p>
+            <p class="paper-meta"><span><span class="me">Yichuan Chen</span>, Xin Wang</span><span>2026</span><span data-zh="预印本，代码开源" data-en="Preprint, code available">预印本，代码开源</span></p>
           </div>
         </a>
-
-        <a class="note-row reveal-up" style="--delay: 180ms;" href="papers/repetition-lock.html">
-          <div class="note-meta-col">
-            <span class="note-kicker" data-zh="解码 · 采样" data-en="DECODING">解码 · 采样</span>
-            <span class="note-year">2026</span>
-            <span class="note-status"><span class="status-badge is-preprint" data-zh="预印本" data-en="Preprint">预印本</span></span>
-          </div>
+        <a class="paper-row rail" href="papers/repetition-lock.html">
+          <svg class="paper-fig" viewBox="0 0 208 120" fill="none" aria-hidden="true">
+            <path d="M6 112H172" stroke="var(--ap-border-mid)" stroke-width="1.2"/>
+            <path d="M6 48H172" stroke="var(--ap-muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <path d="M6 112 L10 111.2 L14 110.4 L18 109.4 L22 108.3 L26 107.2 L30 105.8 L34 104.4 L38 102.8 L42 101 L46 99 L50 96.7 L54 94.3 L58 91.5 L62 88.5 L66 85.1 L70 81.3 L74 77.1 L78 74 L82 74 L86 74 L90 74 L94 74 L98 74 L102 74 L106 74 L110 74 L114 74 L118 74 L122 74 L126 74 L130 74 L134 74 L138 74 L142 74 L146 74 L150 74 L154 74 L158 74 L162 74 L166 74" fill="none" stroke="var(--ap-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M6 112 L10 112 L14 112 L18 112 L22 112 L26 112 L30 112 L34 112 L38 112 L42 111.8 L46 110.9 L50 110.1 L54 109.1 L58 108 L62 106.7 L66 105.4 L70 103.9 L74 102.2 L78 100.3 L82 98.2 L86 95.9 L90 93.4 L94 90.5 L98 87.4 L102 83.9 L106 80 L110 75.6 L114 70.8 L118 65.5 L122 59.6 L126 53 L130 45.6 L134 37.5 L138 28.5 L142 18.4 L146 7.3" fill="none" stroke="var(--ap-clay)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+            <text x="176" y="78" class="t-ink">DRY</text>
+            <text x="155" y="14" class="t-leaf">DRY-C</text>
+          </svg>
           <div>
-            <h3 class="note-title" data-zh="复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区" data-en="When Do Repetition Loops Lock? Truncation Sampling, Bounded Penalties, and a Blind Spot in DRY">复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区</h3>
+            <h3 class="paper-title" data-zh="复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区" data-en="When Do Repetition Loops Lock? Truncation Sampling, Bounded Penalties, and a Blind Spot in DRY">复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区</h3>
             <p class="orig-title">When Do Repetition Loops Lock? Truncation Sampling, Bounded Penalties, and a Blind Spot in DRY</p>
-            <p class="note-authors"><span class="me">Yichuan Chen</span>, Xin Wang</p>
-            <p class="note-subtitle"
-               data-zh="给出截断采样下复读循环锁死的条件，指出 DRY 惩罚在结构化文本中的盲区，并在 llama.cpp 中实现了修正。"
-               data-en="We characterize when repetition loops lock in under truncation sampling, identify a blind spot of the DRY penalty on structured text, and implement a fix in llama.cpp.">
-              给出截断采样下复读循环锁死的条件，指出 DRY 惩罚在结构化文本中的盲区，并在 llama.cpp 中实现了修正。
-            </p>
-          </div>
-          <div class="note-art-col">
-            <div class="mini-glyph" aria-hidden="true">
-              <svg viewBox="0 0 100 76" width="60" height="44" fill="none">
-                <path d="M 14 54 C 30 54, 34 30, 50 30 C 62 30, 62 46, 50 46 C 38 46, 40 24, 56 22 C 70 20, 76 40, 86 40" stroke="var(--ap-ink)" stroke-width="1.6" stroke-linecap="round" />
-                <g class="glyph-scan">
-                  <circle cx="50" cy="38" r="12" stroke="var(--ap-clay)" stroke-width="1.8" stroke-dasharray="4 3" />
-                </g>
-              </svg>
-            </div>
-            <span class="row-arrow" aria-hidden="true">→</span>
+            <p class="paper-text" data-zh="给出截断采样下复读循环锁死的条件，指出 DRY 惩罚在结构化文本中的盲区，并在 llama.cpp 中实现了修正。" data-en="We characterize when repetition loops lock in under truncation sampling, identify a blind spot of the DRY penalty on structured text, and implement a fix in llama.cpp.">给出截断采样下复读循环锁死的条件，指出 DRY 惩罚在结构化文本中的盲区，并在 llama.cpp 中实现了修正。</p>
+            <p class="paper-meta"><span><span class="me">Yichuan Chen</span>, Xin Wang</span><span>2026</span><span data-zh="预印本" data-en="Preprint">预印本</span></p>
           </div>
         </a>
-
-        <a class="note-row reveal-up" style="--delay: 240ms;" href="https://doi.org/10.5281/zenodo.24249956" target="_blank" rel="noopener noreferrer">
-          <div class="note-meta-col">
-            <span class="note-kicker" data-zh="大模型 · 身份" data-en="LLM · IDENTITY">大模型 · 身份</span>
-            <span class="note-year">2026</span>
-            <span class="note-status"><span class="status-badge is-preprint" data-zh="预印本" data-en="Preprint">预印本</span></span>
-          </div>
+        <a class="paper-row rail" href="https://doi.org/10.5281/zenodo.24249956" target="_blank" rel="noopener noreferrer">
+          <svg class="paper-fig" viewBox="0 0 208 124" fill="none" aria-hidden="true">
+            <g transform="rotate(-4.5 49 150)"><rect x="14" y="14" width="70" height="98" rx="5" fill="var(--ap-bg)" stroke="var(--ap-border-mid)" stroke-width="1.3"/><text x="25" y="38" style="font-size:18px" class="" data-zh="我" data-en="I">我</text></g>
+            <g transform="rotate(-1.5 86 150)"><rect x="51" y="14" width="70" height="98" rx="5" fill="var(--ap-bg)" stroke="var(--ap-border-mid)" stroke-width="1.3"/><text x="62" y="38" style="font-size:18px" class="" data-zh="我" data-en="I">我</text></g>
+            <g transform="rotate(1.5 123 150)"><rect x="88" y="14" width="70" height="98" rx="5" fill="var(--ap-bg)" stroke="var(--ap-border-mid)" stroke-width="1.3"/><text x="99" y="38" style="font-size:18px" class="" data-zh="我" data-en="I">我</text></g>
+            <g transform="rotate(4.5 160 150)"><rect x="125" y="14" width="70" height="98" rx="5" fill="var(--ap-clay-wash)" stroke="var(--ap-clay)" stroke-width="1.3"/><text x="136" y="38" style="font-size:18px" class="t-leaf" data-zh="我" data-en="I">我</text></g>
+          </svg>
           <div>
-            <h3 class="note-title" data-zh="助手只是又一张卡：微调语言模型里的身份锚" data-en="The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models">助手只是又一张卡：微调语言模型里的身份锚</h3>
+            <h3 class="paper-title" data-zh="助手只是又一张卡：微调语言模型里的身份锚" data-en="The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models">助手只是又一张卡：微调语言模型里的身份锚</h3>
             <p class="orig-title">The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models</p>
-            <p class="note-authors"><span class="me">Yichuan Chen</span>, Xin Wang, Huizi Zhang</p>
-            <p class="note-subtitle"
-               data-zh="把默认助手、虚构人物和日常对话分别作为“身份卡”微调进同一个基座模型，比较它们抵抗问题预设和临时身份的能力。"
-               data-en="We fine-tune the default assistant, fictional personas and persona-free dialogue into the same base model as identity “cards”, and compare how firmly each resists the presuppositions in a question and temporary identities given in context.">
-              把默认助手、虚构人物和日常对话分别作为“身份卡”微调进同一个基座模型，比较它们抵抗问题预设和临时身份的能力。
-            </p>
-          </div>
-          <div class="note-art-col">
-            <div class="mini-glyph" aria-hidden="true">
-              <svg viewBox="0 0 100 76" width="60" height="44" fill="none">
-                <ellipse cx="44" cy="46" rx="20" ry="15" fill="var(--ap-clay-wash)" />
-                <path d="M 32 62 C 32 48, 56 48, 56 62" stroke="var(--ap-ink)" stroke-width="1.6" stroke-linecap="round" />
-                <circle cx="44" cy="36" r="9" stroke="var(--ap-ink)" stroke-width="1.6" />
-                <path class="glyph-mask" d="M 60 18 L 78 24 L 74 44 C 66 47, 58 43, 56 36 Z" stroke="var(--ap-clay)" stroke-width="1.8" fill="var(--ap-bg)" />
-              </svg>
-            </div>
-            <span class="row-arrow" aria-hidden="true">→</span>
+            <p class="paper-text" data-zh="把默认助手、虚构人物和日常对话分别作为“身份卡”微调进同一个基座模型，比较它们抵抗问题预设和临时身份的能力。" data-en="We fine-tune the default assistant, fictional personas and persona-free dialogue into the same base model as identity “cards”, and compare how firmly each resists the presuppositions in a question and temporary identities given in context.">把默认助手、虚构人物和日常对话分别作为“身份卡”微调进同一个基座模型，比较它们抵抗问题预设和临时身份的能力。</p>
+            <p class="paper-meta"><span><span class="me">Yichuan Chen</span>, Xin Wang, Huizi Zhang</span><span>2026</span><span data-zh="预印本" data-en="Preprint">预印本</span></p>
           </div>
         </a>
-
-              </div>
-    </section>
-
-    <!-- ===================================================================
-         02 近期动态（内容在 site-data.js 的 news 里）
-         =================================================================== -->
-    <section class="editorial-section reveal-rule">
-      <div class="section-header reveal-up" style="--delay: 40ms;">
-        <div class="section-title-group">
-          <span class="section-index">02</span>
-          <h2 class="section-heading" data-zh="近期动态" data-en="News">近期动态</h2>
-        </div>
       </div>
-      <ul class="news-list reveal-up" style="--delay: 80ms;" data-news="6"></ul>
     </section>
 
-    <!-- ===================================================================
-         03 随笔
-         =================================================================== -->
-    <section class="editorial-section reveal-rule">
-      <div class="section-header reveal-up" style="--delay: 40ms;">
-        <div class="section-title-group">
-          <span class="section-index">03</span>
-          <h2 class="section-heading" data-zh="随笔" data-en="Essays">随笔</h2>
-        </div>
+    <!-- 近期动态的内容在 site-data.js 的 news 里 -->
+    <section class="section rail">
+      <h2 class="section-heading" data-zh="近期动态" data-en="News">近期动态</h2>
+      <ul class="news-list" data-news="6"></ul>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-heading" data-zh="随笔" data-en="Essays">随笔</h2>
         <a href="stories.html" class="section-link" data-zh="论文里写不下的 →" data-en="What didn't fit in the papers →">论文里写不下的 →</a>
       </div>
-      <a class="essay-teaser reveal-up" style="--delay: 80ms;" href="stories/persona-goodbye.html">
+      <a class="essay-teaser" href="stories/persona-goodbye.html">
+        <svg class="gardenia" viewBox="0 0 300 280" fill="none" aria-hidden="true">
+        <g transform="translate(158 132) rotate(-104)"><path class="leaf" d="M0 0C-40 -53.2 -36 -118.6 0 -152C36 -118.6 40 -53.2 0 0Z"/><path class="vein" d="M0 -40V-141.4"/></g>
+        <g transform="translate(158 132) rotate(-66)"><path class="leaf" d="M0 0C-34 -49 -30.6 -109.2 0 -140C30.6 -109.2 34 -49 0 0Z"/><path class="vein" d="M0 -40V-130.2"/></g>
+        <g transform="translate(158 132) rotate(112)"><path class="leaf" d="M0 0C-40 -51.8 -36 -115.4 0 -148C36 -115.4 40 -51.8 0 0Z"/><path class="vein" d="M0 -40V-137.6"/></g>
+        <g transform="translate(158 132) rotate(158)"><path class="leaf" d="M0 0C-40 -52.5 -36 -117 0 -150C36 -117 40 -52.5 0 0Z"/><path class="vein" d="M0 -40V-139.5"/></g>
+        <g transform="translate(158 132) rotate(12)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(132)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(252)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(72)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(192)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <g transform="translate(158 132) rotate(312)"><path class="petal" d="M0 0C-19.6 -12.5 -56 -46.8 -48.2 -77C-41.4 -100.9 -15.7 -101.9 3.4 -108.2C23.5 -103 50.4 -93.6 51.5 -64.5C51.5 -37.4 16.8 -10.4 0 0Z"/><path class="fold" d="M0 -52C3.1 -66.6 2.1 -79 -2.1 -91.5"/></g>
+        <path class="petal in" transform="translate(158 132) rotate(42)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(162)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(282)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(102)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(222)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(342)" d="M0 0C-13.3 -8.2 -38 -30.6 -32.7 -50.3C-28.1 -66 -7.6 -66.6 5.3 -70.7C16 -67.3 34.2 -61.2 35 -42.2C35 -24.5 11.4 -6.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(15)" d="M0 0C-8.8 -4.6 -25 -17.1 -21.5 -28.1C-18.5 -36.9 -3 -37.2 5.5 -39.5C10.5 -37.6 22.5 -34.2 23 -23.6C23 -13.7 7.5 -3.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(135)" d="M0 0C-8.8 -4.6 -25 -17.1 -21.5 -28.1C-18.5 -36.9 -3 -37.2 5.5 -39.5C10.5 -37.6 22.5 -34.2 23 -23.6C23 -13.7 7.5 -3.8 0 0Z"/>
+        <path class="petal in" transform="translate(158 132) rotate(255)" d="M0 0C-8.8 -4.6 -25 -17.1 -21.5 -28.1C-18.5 -36.9 -3 -37.2 5.5 -39.5C10.5 -37.6 22.5 -34.2 23 -23.6C23 -13.7 7.5 -3.8 0 0Z"/>
+        <path class="petal heart" transform="translate(158 132) rotate(70)" d="M0 0C-3.5 -2 -10 -7.7 -8.6 -12.6C-7.4 -16.5 -0.8 -16.7 2.6 -17.7C4.2 -16.8 9 -15.3 9.2 -10.5C9.2 -6.1 3 -1.7 0 0Z"/></svg>
         <span class="essay-teaser-title">我最讨厌不告而别</span>
         <span class="essay-teaser-text" data-zh="把一个虚构的人植入模型，再一维一维删掉她。最后留下的，是一句想不起对谁说的告别。" data-en="A fictional person trained into a model, then deleted one dimension at a time. What remained was a goodbye with no one left to say it to. (In Chinese)">把一个虚构的人植入模型，再一维一维删掉她。最后留下的，是一句想不起对谁说的告别。</span>
         <span class="essay-teaser-more" data-zh="读随笔 →" data-en="Read →">读随笔 →</span>
@@ -257,7 +203,7 @@
         <span data-zh="陈一川 · 浙江理工大学艺术与设计学院 · 杭州" data-en="Yichuan Chen · Zhejiang Sci-Tech University · Hangzhou">陈一川 · 浙江理工大学艺术与设计学院 · 杭州</span>
         <span class="footer-updated" data-zh="最后更新：2026 年 12 月" data-en="Last updated: December 2026">最后更新：2026 年 12 月</span>
       </div>
-      <div class="footer-links font-mono">
+      <div class="footer-links">
         <a href="mailto:smallboychen@gmail.com">smallboychen@gmail.com</a>
         <a href="https://github.com/RiverChenStillCompiling" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="#" data-profile-link="scholar" hidden target="_blank" rel="noopener noreferrer">Scholar</a>
@@ -267,7 +213,7 @@
     </footer>
   </main>
 
-  <script src="site-data.js?v=20261219k"></script>
-  <script src="shared.js?v=20261219k"></script>
+  <script src="site-data.js?v=20261226a"></script>
+  <script src="shared.js?v=20261226a"></script>
 </body>
 </html>

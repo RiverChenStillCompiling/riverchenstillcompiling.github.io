@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light dark" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <title>论文 — 陈一川 Yichuan Chen</title>
-  <link rel="stylesheet" href="styles.css?v=20261219k" />
+  <link rel="stylesheet" href="styles.css?v=20261226a" />
 </head>
 <body>
   <header class="site-header">
@@ -29,112 +29,91 @@
         </nav>
 
         <div class="toggle-group">
-          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN / 中文</button>
-          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读模式" data-en="Ink Mode">夜读模式</button>
+          <button type="button" id="lang-toggle" class="pill-toggle" aria-label="Toggle language">EN</button>
+          <button type="button" id="theme-toggle" class="pill-toggle" aria-label="Toggle paper theme" data-zh="夜读" data-en="Dark">夜读</button>
         </div>
       </div>
     </div>
   </header>
 
   <main class="page-shell">
-    <section class="page-intro reveal-up is-visible">
+    <section class="page-intro">
       <h1 class="page-title" data-zh="论文" data-en="Papers">论文</h1>
     </section>
 
-    <div class="archive-header">
-      <span class="archive-label" data-zh="已发表" data-en="PUBLISHED">已发表</span>
-    </div>
-    <div class="archive-list">
+    <section class="block rail">
+      <p class="block-label" data-zh="已发表" data-en="Published">已发表</p>
+      <div>
       <div class="archive-row" data-category="prob">
-        <div class="archive-row-main">
-          <span class="archive-domain" data-zh="概率 · 方差界" data-en="PROBABILITY">概率 · 方差界</span>
-          <div>
-            <p class="archive-title" data-zh="路径与环上随机连续块均值的最优方差界" data-en="Sharp variance bounds for random contiguous-block averages on paths and cycles">路径与环上随机连续块均值的最优方差界</p>
-            <p class="orig-title">Sharp variance bounds for random contiguous-block averages on paths and cycles</p>
-            <p class="archive-meta"><span class="status-badge is-published" data-zh="已发表" data-en="Published">已发表</span> <span><span class="me">Yichuan Chen</span> · <em>Statistics &amp; Probability Letters</em> 243 (2027), 111051</span></p>
+          <h2 class="paper-title" data-zh="路径与环上随机连续块均值的最优方差界" data-en="Sharp variance bounds for random contiguous-block averages on paths and cycles">路径与环上随机连续块均值的最优方差界</h2>
+          <p class="orig-title">Sharp variance bounds for random contiguous-block averages on paths and cycles</p>
+          <p class="paper-meta"><span><span class="me">Yichuan Chen</span> · <em>Statistics &amp; Probability Letters</em> 243 (2027), 111051</span><span class="status-badge is-published" data-zh="已发表" data-en="Published">已发表</span></p>
+          <div class="archive-actions">
             <div class="paper-links" data-paper-links="graph-var"></div>
-          </div>
-          <div class="archive-right">
             <button type="button" class="drawer-btn" data-toggle-archive data-zh="摘要" data-en="Abstract">摘要</button>
+            
           </div>
-        </div>
-        <div class="archive-detail"
+          <div class="archive-detail"
              data-zh="针对相邻总变差受界的有限有序总体，确定随机起点连续块均值在环图与路径图上的最紧有限样本方差上界与全部等号极值分布，刻画路径图最优常数在半总长处的结构转变。"
              data-en="Determines sharp finite-sample variance bounds and all equality extremizers for random contiguous-block averages under bounded adjacent total variation on cycles and paths.">
           针对相邻总变差受界的有限有序总体，确定随机起点连续块均值在环图与路径图上的最紧有限样本方差上界与全部等号极值分布，刻画路径图最优常数在半总长处的结构转变。
         </div>
-      </div>
-
-    </div>
-
-    <div class="archive-header" style="margin-top:56px;">
-      <span class="archive-label" data-zh="预印本" data-en="PREPRINTS">预印本</span>
-    </div>
-    <div class="archive-list">
-      <div class="archive-row" data-category="ai">
-        <div class="archive-row-main">
-          <span class="archive-domain" data-zh="智能体 · 统计" data-en="AGENTS · STATISTICS">智能体 · 统计</span>
-          <div>
-            <p class="archive-title" data-zh="主动回忆的规模代价" data-en="The Price of Scale in Proactive Memory Recall">主动回忆的规模代价</p>
-            <p class="orig-title">The Price of Scale in Proactive Memory Recall</p>
-            <p class="archive-meta"><span class="status-badge is-preprint" data-zh="预印本 · 开源" data-en="Preprint · Code">预印本 · 开源</span> <span><span class="me">Yichuan Chen</span>, Xin Wang · arXiv:2610.34507</span></p>
-            <div class="paper-links" data-paper-links="price-of-scale"></div>
-          </div>
-          <div class="archive-right">
-            <a href="papers/proactive-memory.html" data-zh="研究笔记 →" data-en="Note →">研究笔记 →</a>
-            <button type="button" class="drawer-btn" data-toggle-archive data-zh="摘要" data-en="Abstract">摘要</button>
-          </div>
         </div>
-        <div class="archive-detail"
+      </div>
+    </section>
+
+    <section class="block rail">
+      <p class="block-label" data-zh="预印本" data-en="Preprints">预印本</p>
+      <div>
+      <div class="archive-row" data-category="ai">
+          <h2 class="paper-title" data-zh="主动回忆的规模代价" data-en="The Price of Scale in Proactive Memory Recall">主动回忆的规模代价</h2>
+          <p class="orig-title">The Price of Scale in Proactive Memory Recall</p>
+          <p class="paper-meta"><span><span class="me">Yichuan Chen</span>, Xin Wang · arXiv:2610.34507</span></p>
+          <div class="archive-actions">
+            <div class="paper-links" data-paper-links="price-of-scale"></div>
+            <button type="button" class="drawer-btn" data-toggle-archive data-zh="摘要" data-en="Abstract">摘要</button>
+            <a href="papers/proactive-memory.html" data-zh="研究笔记 →" data-en="Note →">研究笔记 →</a>
+          </div>
+          <div class="archive-detail"
              data-zh="证明长期智能体随记忆条数 N 扩张面临多重检验难题，给出单条假阳性率与正则变化尾下召回率 N^(−κ) 衰减的定量界；在 LongMemEval 上验证 Cue-Swap 保形门控可将误报控制于 3–6%。"
              data-en="Shows proactive recall over N stored memories faces multiple testing, deriving per-item FPR and N^(−κ) recall bounds and demonstrating a label-free cue-swap conformal gate holding 3–6% false alarms on LongMemEval.">
           证明长期智能体随记忆条数 N 扩张面临多重检验难题，给出单条假阳性率与正则变化尾下召回率 N^(−κ) 衰减的定量界；在 LongMemEval 上验证 Cue-Swap 保形门控可将误报控制于 3–6%。
         </div>
-      </div>
+        </div>
 
       <div class="archive-row" data-category="ai">
-        <div class="archive-row-main">
-          <span class="archive-domain" data-zh="大模型 · 身份" data-en="LLM · IDENTITY">大模型 · 身份</span>
-          <div>
-            <p class="archive-title" data-zh="助手只是又一张卡：微调语言模型里的身份锚" data-en="The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models">助手只是又一张卡：微调语言模型里的身份锚</p>
-            <p class="orig-title">The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models</p>
-            <p class="archive-meta"><span class="status-badge is-preprint" data-zh="预印本" data-en="Preprint">预印本</span> <span><span class="me">Yichuan Chen</span>, Xin Wang, Huizi Zhang · Zenodo</span></p>
+          <h2 class="paper-title" data-zh="助手只是又一张卡：微调语言模型里的身份锚" data-en="The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models">助手只是又一张卡：微调语言模型里的身份锚</h2>
+          <p class="orig-title">The Assistant Is Just Another Card: Identity Anchors in Fine-Tuned Language Models</p>
+          <p class="paper-meta"><span><span class="me">Yichuan Chen</span>, Xin Wang, Huizi Zhang · Zenodo</span></p>
+          <div class="archive-actions">
             <div class="paper-links" data-paper-links="identity"></div>
-          </div>
-          <div class="archive-right">
-            <a href="stories/persona-goodbye.html" data-zh="随笔 →" data-en="Essay →">随笔 →</a>
             <button type="button" class="drawer-btn" data-toggle-archive data-zh="摘要" data-en="Abstract">摘要</button>
+            <a href="stories/persona-goodbye.html" data-zh="随笔 →" data-en="Essay →">随笔 →</a>
           </div>
-        </div>
-        <div class="archive-detail"
+          <div class="archive-detail"
              data-zh="微调后的语言模型说“我”的时候，是谁在说话？把默认助手、两个虚构人物和无人格日常对话分别作为“身份卡”微调进同一个基座模型，发现身份卡像锚一样抵抗问题里预设的拉力；而助手这张卡比一段写出来的人生更容易被改写。把虚构人物闻栀的微调方向在低秩子空间里钳掉之后，模型并不回到助手，而是又跟着每个问题的预设走。"
              data-en="When a fine-tuned language model says “I”, who is speaking? We fine-tune the default assistant, two fictional personas and persona-free dialogue into the same base model as identity “cards”. A card anchors the model against the presuppositions in a question, and the assistant card is rewritten far more easily than a written life. Clamping away persona Wenzhi's fine-tuning subspace does not bring the assistant back; the model again answers as whatever each question presupposes.">
           微调后的语言模型说“我”的时候，是谁在说话？把默认助手、两个虚构人物和无人格日常对话分别作为“身份卡”微调进同一个基座模型，发现身份卡像锚一样抵抗问题里预设的拉力；而助手这张卡比一段写出来的人生更容易被改写。把虚构人物闻栀的微调方向在低秩子空间里钳掉之后，模型并不回到助手，而是又跟着每个问题的预设走。
         </div>
-      </div>
+        </div>
 
       <div class="archive-row" data-category="ai">
-        <div class="archive-row-main">
-          <span class="archive-domain" data-zh="解码 · C++" data-en="DECODING · C++">解码 · C++</span>
-          <div>
-            <p class="archive-title" data-zh="复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区" data-en="When Do Repetition Loops Lock? Truncation Sampling, Bounded Penalties, and a Blind Spot in DRY">复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区</p>
-            <p class="orig-title">When Do Repetition Loops Lock? Truncation Sampling, Bounded Penalties, and a Blind Spot in DRY</p>
-            <p class="archive-meta"><span class="status-badge is-preprint" data-zh="预印本" data-en="Preprint">预印本</span> <span><span class="me">Yichuan Chen</span>, Xin Wang · arXiv:2610.24715</span></p>
+          <h2 class="paper-title" data-zh="复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区" data-en="When Do Repetition Loops Lock? Truncation Sampling, Bounded Penalties, and a Blind Spot in DRY">复读循环何时锁死？截断采样、有界惩罚与 DRY 的盲区</h2>
+          <p class="orig-title">When Do Repetition Loops Lock? Truncation Sampling, Bounded Penalties, and a Blind Spot in DRY</p>
+          <p class="paper-meta"><span><span class="me">Yichuan Chen</span>, Xin Wang · arXiv:2610.24715</span></p>
+          <div class="archive-actions">
             <div class="paper-links" data-paper-links="repetition-lock"></div>
-          </div>
-          <div class="archive-right">
-            <a href="papers/repetition-lock.html" data-zh="研究笔记 →" data-en="Note →">研究笔记 →</a>
             <button type="button" class="drawer-btn" data-toggle-archive data-zh="摘要" data-en="Abstract">摘要</button>
+            <a href="papers/repetition-lock.html" data-zh="研究笔记 →" data-en="Note →">研究笔记 →</a>
           </div>
-        </div>
-        <div class="archive-detail"
+          <div class="archive-detail"
              data-zh="刻画截断采样下复读循环锁死的精确条件；指出序列断点导致 DRY 在结构化文本中存在惩罚封顶盲区，并提出 DRY-C 次数惩罚项消除触及长度上限的死循环。"
              data-en="Establishes lock and exit conditions under truncation sampling, exposes DRY's sequence-breaker blind spot in structured output, and removes limit-hitting loops via count-based DRY-C.">
           刻画截断采样下复读循环锁死的精确条件；指出序列断点导致 DRY 在结构化文本中存在惩罚封顶盲区，并提出 DRY-C 次数惩罚项消除触及长度上限的死循环。
         </div>
+        </div>
       </div>
-
-    </div>
+    </section>
 
     <footer class="site-footer">
       <div class="footer-meta">
@@ -145,7 +124,7 @@
     </footer>
   </main>
 
-  <script src="site-data.js?v=20261219k"></script>
-  <script src="shared.js?v=20261219k"></script>
+  <script src="site-data.js?v=20261226a"></script>
+  <script src="shared.js?v=20261226a"></script>
 </body>
 </html>
